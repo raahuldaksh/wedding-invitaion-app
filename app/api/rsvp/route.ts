@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { guestRepository } from "@/lib/server/guest-repository";
 import { checkRateLimit, getClientIp } from "@/lib/server/rate-limit";
 import { RsvpPayloadSchema } from "@/lib/server/validation";
+import { formatGuestName } from "@/lib/client/transliterate-hi";
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
@@ -54,9 +55,10 @@ export async function POST(request: Request) {
   }
 
   try {
+    const formattedGuestName = formatGuestName(parsed.data.guestName);
     const updated = await guestRepository.updateRsvp({
       browserToken: parsed.data.browserToken,
-      guestName: parsed.data.guestName,
+      guestName: formattedGuestName,
       phone: parsed.data.phone,
       side: parsed.data.side,
       response: parsed.data.response,

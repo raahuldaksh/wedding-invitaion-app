@@ -11,6 +11,30 @@ export function containsDevanagari(text: string): boolean {
 }
 
 /**
+ * Normalizes English/Roman guest names to Title / Pascal Case:
+ * First letter of each word capitalized, rest lowercase.
+ * Leaves Devanagari / Hindi characters unchanged.
+ * Examples:
+ * - "RAHUL KUMAR DAS" -> "Rahul Kumar Das"
+ * - "rahul kumar das" -> "Rahul Kumar Das"
+ * - "rAhUl kUmAr dAs" -> "Rahul Kumar Das"
+ */
+export function formatGuestName(name: string | null | undefined): string {
+  const safeName = (name || "").trim().replace(/\s+/g, " ");
+  if (!safeName) return "";
+  if (containsDevanagari(safeName)) {
+    return safeName;
+  }
+  return safeName
+    .split(" ")
+    .map((word) => {
+      if (!word) return "";
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(" ");
+}
+
+/**
  * High-frequency Indian first names, surnames, and honorifics mapped to their
  * standard Devanagari spellings.
  */
@@ -332,9 +356,9 @@ export function getGuestDisplayName(
   const safeName = (name || "").trim();
   if (!safeName) return "";
 
-  // 1. English mode: strictly display the original guest name exactly as entered
+  // 1. English mode: strictly display the original guest name in Pascal / Title Case
   if (language === "en") {
-    return safeName;
+    return formatGuestName(safeName);
   }
 
   // 2. Hindi mode:

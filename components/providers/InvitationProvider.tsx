@@ -7,6 +7,7 @@ import {
   AmbientWeddingPlayer,
   type MusicThemeId,
 } from "@/lib/client/ambient-music";
+import { formatGuestName } from "@/lib/client/transliterate-hi";
 
 interface InvitationContextValue {
   lang: Language;
@@ -150,7 +151,7 @@ export function InvitationProvider({ children }: { children: React.ReactNode }) 
   const toggleLang = () => setLang(lang === "hi" ? "en" : "hi");
 
   const setGuestName = (name: string) => {
-    const trimmed = name.trim().slice(0, 60);
+    const trimmed = formatGuestName(name).slice(0, 60);
     setGuestNameState(trimmed);
     try {
       if (trimmed) {
@@ -178,7 +179,7 @@ export function InvitationProvider({ children }: { children: React.ReactNode }) 
   };
 
   const openInvitationWithBackend = async (name: string) => {
-    const trimmed = name.trim().slice(0, 60);
+    const trimmed = formatGuestName(name).slice(0, 60);
     let token = "";
     try {
       token = window.localStorage.getItem(STORAGE_BROWSER_TOKEN_KEY) || "";
@@ -204,10 +205,11 @@ export function InvitationProvider({ children }: { children: React.ReactNode }) 
       );
     }
 
-    setGuestNameState(data.guestName || trimmed);
+    const resolvedGuestName = formatGuestName(data.guestName || trimmed);
+    setGuestNameState(resolvedGuestName);
     setInvitationIdState(data.guestId);
     try {
-      window.localStorage.setItem(STORAGE_GUEST_KEY, data.guestName || trimmed);
+      window.localStorage.setItem(STORAGE_GUEST_KEY, resolvedGuestName);
       window.localStorage.setItem(STORAGE_INVITE_ID_KEY, data.guestId);
       window.localStorage.setItem(
         STORAGE_ACCESS_TOKEN_KEY,

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, CheckCircle2, HeartHandshake, Send } from "lucide-react";
 import { useInvitation } from "@/components/providers/InvitationProvider";
+import { formatGuestName } from "@/lib/client/transliterate-hi";
 import { OrnamentDivider } from "@/components/invitation/Ornament";
 import { KalashMotif } from "@/components/invitation/WeddingMotifs";
 
@@ -87,7 +88,7 @@ export function RsvpSection() {
         body: JSON.stringify({
           response: choice,
           browserToken: browserToken || undefined,
-          guestName,
+          guestName: formatGuestName(guestName),
           phone,
           side,
         }),

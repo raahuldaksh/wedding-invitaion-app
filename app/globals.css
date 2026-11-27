@@ -90,6 +90,14 @@ body {
 }
 
 @font-face {
+  font-family: "Ams Minar";
+  src: url("/fonts/AmsMinar.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Ams Tushar";
   src: url("/fonts/AmsTushar.ttf") format("truetype");
   font-weight: normal;

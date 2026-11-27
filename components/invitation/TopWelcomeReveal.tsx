@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { WEDDING_CONTENT } from "@/content/wedding";
 import { useInvitation } from "@/components/providers/InvitationProvider";
 import { getGuestDisplayName } from "@/lib/client/transliterate-hi";
-import { encodeForAmsTushar } from "@/lib/client/ams-tushar-encoder";
 import {
   BaraatMotif,
   CelebratoryPetals,
@@ -27,6 +26,8 @@ interface TypewriterGuestNameProps {
   englishName: string;
   hindiName: string;
   prefersReducedMotion: boolean | null;
+  onEdit: () => void;
+  lang: "en" | "hi";
 }
 
 function TypewriterGuestName({
@@ -34,6 +35,8 @@ function TypewriterGuestName({
   englishName,
   hindiName,
   prefersReducedMotion,
+  onEdit,
+  lang,
 }: TypewriterGuestNameProps) {
   const [currentIsHi, setCurrentIsHi] = useState<boolean>(initialIsHi);
   const [mode, setMode] = useState<"pausing" | "deleting" | "typing">("pausing");
@@ -100,25 +103,28 @@ function TypewriterGuestName({
     ? activeUnicodeText
     : activeGraphemes.slice(0, graphemeCount).join("");
 
-  // Display-only encoding: encode into Ams Tushar for Hindi without touching stored data
-  const displayedText = currentIsHi
-    ? encodeForAmsTushar(currentUnicodeSlice)
-    : currentUnicodeSlice;
+  // For Devanagari rendering: use Unicode text with grapheme-aware typing
+  // to ensure all matras, conjuncts, and accents attach seamlessly without breaking
+  const displayedText = currentUnicodeSlice;
 
   return (
-    <div className="inline-flex max-w-full items-center justify-center text-center">
+    <button
+      type="button"
+      onClick={onEdit}
+      title={lang === "hi" ? "नाम बदलने के लिए टैप करें" : "Tap name to edit"}
+      aria-label={lang === "hi" ? "नाम बदलने के लिए टैप करें" : "Tap name to edit"}
+      className="group inline-flex max-w-full items-center justify-center text-center cursor-pointer transition-opacity hover:opacity-90 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/50 rounded-lg p-0.5"
+    >
       <p
         className={
           currentIsHi
-            ? "max-w-full font-light text-cream-100/90 leading-relaxed tracking-normal text-[16px] sm:text-[20px] md:text-[23px] antialiased"
+            ? "max-w-full font-normal text-white leading-relaxed tracking-normal text-[20px] sm:text-[24px] md:text-[28px]"
             : "max-w-full font-normal text-white leading-normal tracking-wide text-[32px] sm:text-[39px] md:text-[52px]"
         }
         style={{
           fontFamily: currentIsHi
-            ? "'Ams Tushar', var(--font-rozha), var(--font-devanagari), serif"
+            ? "'Ams Minar', 'Ams Tushar', var(--font-rozha), var(--font-devanagari), serif"
             : "'Clonesta Signature', var(--font-great-vibes), cursive",
-          fontWeight: currentIsHi ? 300 : 400,
-          fontSynthesis: "none",
         }}
       >
         {displayedText}
@@ -129,7 +135,7 @@ function TypewriterGuestName({
           className="ml-1.5 inline-block h-[0.85em] w-[2px] sm:w-[2.5px] align-middle bg-white animate-cursor-blink rounded-full shadow-[0_0_4px_rgba(255,255,255,0.85)]"
         />
       )}
-    </div>
+    </button>
   );
 }
 
@@ -139,6 +145,7 @@ export function TopWelcomeReveal() {
     guestName,
     guestNameHi,
     invitationId,
+    reopenWelcome,
   } = useInvitation();
   const prefersReducedMotion = useReducedMotion();
 
@@ -214,6 +221,8 @@ export function TopWelcomeReveal() {
               englishName={englishName}
               hindiName={hindiName}
               prefersReducedMotion={prefersReducedMotion}
+              onEdit={reopenWelcome}
+              lang={lang}
             />
 
             <motion.div

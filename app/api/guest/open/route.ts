@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { guestRepository } from "@/lib/server/guest-repository";
 import { checkRateLimit, getClientIp } from "@/lib/server/rate-limit";
 import { GuestOpenSchema } from "@/lib/server/validation";
+import { formatGuestName } from "@/lib/client/transliterate-hi";
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
@@ -39,8 +40,9 @@ export async function POST(request: Request) {
   }
 
   try {
+    const formattedGuestName = formatGuestName(parsed.data.guestName);
     const { record, accessToken } = await guestRepository.openOrCreateGuest(
-      parsed.data.guestName,
+      formattedGuestName,
       parsed.data.browserToken
     );
 
