@@ -21,6 +21,7 @@ export interface GuestRecord {
   rsvpStatus: GuestRsvpStatus;
   phone?: string;
   side?: "bride" | "groom";
+  deletedAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -30,6 +31,8 @@ export interface GuestDashboardQuery {
   limit: number;
   search?: string;
   status?: "all" | GuestRsvpStatus;
+  side?: "all" | "bride" | "groom";
+  view?: "active" | "deleted";
 }
 
 export interface GuestDashboardResult {
@@ -40,6 +43,8 @@ export interface GuestDashboardResult {
     pendingCount: number;
     brideSideCount: number;
     groomSideCount: number;
+    totalActiveCount: number;
+    deletedCount: number;
     totalResponded: number;
     updatedAt: string;
   };
@@ -55,6 +60,7 @@ export interface GuestDashboardResult {
     phone: string | null;
     side: "bride" | "groom" | null;
     rsvpStatus: GuestRsvpStatus;
+    deletedAt: string | null;
     createdAt: string;
     updatedAt: string;
   }>;
@@ -115,6 +121,7 @@ async function ensureMongoIndexes() {
         rsvpStatus: { enum: ["pending", "attending", "not_attending", "skipped"] },
         phone: { bsonType: "string" },
         side: { enum: ["bride", "groom"] },
+        deletedAt: { bsonType: ["string", "null"] },
         createdAt: { bsonType: "string" },
         updatedAt: { bsonType: "string" },
       },
@@ -304,18 +311,33 @@ async function mongoQueryDashboard(
   const db = await getDatabase();
   const guests = db.collection<GuestRecord>("guests");
 
-  const filter: Record<string, unknown> = {};
+  const activeFilter = {
+    $or: [{ deletedAt: { $exists: false } }, { deletedAt: null }],
+  };
+  const deletedFilter = { deletedAt: { $exists: true, $ne: null } };
+  const isDeletedView = query.view === "deleted";
+
+  const conditions: Record<string, unknown>[] = [
+    isDeletedView ? deletedFilter : activeFilter,
+  ];
+
   if (query.status && query.status !== "all") {
-    filter.rsvpStatus = query.status;
+    conditions.push({ rsvpStatus: query.status });
+  }
+  if (query.side && query.side !== "all") {
+    conditions.push({ side: query.side });
   }
   if (query.search?.trim()) {
     const escaped = query.search
       .trim()
       .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const regex = new RegExp(escaped, "i");
-    filter.$or = [{ guestId: regex }, { guestName: regex }, { phone: regex }];
+    conditions.push({
+      $or: [{ guestId: regex }, { guestName: regex }, { phone: regex }],
+    });
   }
 
+  const filter = conditions.length === 1 ? conditions[0] : { $and: conditions };
   const skip = (query.page - 1) * query.limit;
 
   const [
@@ -325,29 +347,36 @@ async function mongoQueryDashboard(
     pendingCount,
     brideSideCount,
     groomSideCount,
+    deletedCount,
     filteredTotal,
     rows,
   ] = await Promise.all([
-    guests.countDocuments({ rsvpStatus: "attending" }),
-    guests.countDocuments({ rsvpStatus: "not_attending" }),
-    guests.countDocuments({ rsvpStatus: "skipped" }),
-    guests.countDocuments({ rsvpStatus: "pending" }),
+    guests.countDocuments({ ...activeFilter, rsvpStatus: "attending" }),
+    guests.countDocuments({ ...activeFilter, rsvpStatus: "not_attending" }),
+    guests.countDocuments({ ...activeFilter, rsvpStatus: "skipped" }),
+    guests.countDocuments({ ...activeFilter, rsvpStatus: "pending" }),
     guests.countDocuments({
+      ...activeFilter,
       side: "bride",
       rsvpStatus: { $in: ["attending", "not_attending"] },
     }),
     guests.countDocuments({
+      ...activeFilter,
       side: "groom",
       rsvpStatus: { $in: ["attending", "not_attending"] },
     }),
+    guests.countDocuments(deletedFilter),
     guests.countDocuments(filter),
     guests
       .find(filter)
-      .sort({ updatedAt: -1 })
+      .sort(isDeletedView ? { deletedAt: -1 } : { updatedAt: -1 })
       .skip(skip)
       .limit(query.limit)
       .toArray(),
   ]);
+
+  const totalActiveCount =
+    attendingCount + notAttendingCount + skippedCount + pendingCount;
 
   return {
     summary: {
@@ -357,6 +386,8 @@ async function mongoQueryDashboard(
       pendingCount,
       brideSideCount,
       groomSideCount,
+      totalActiveCount,
+      deletedCount,
       totalResponded: attendingCount + notAttendingCount,
       updatedAt: new Date().toISOString(),
     },
@@ -372,6 +403,7 @@ async function mongoQueryDashboard(
       phone: r.phone ?? null,
       side: r.side ?? null,
       rsvpStatus: r.rsvpStatus,
+      deletedAt: r.deletedAt ?? null,
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
     })),
@@ -382,8 +414,26 @@ async function mongoDeleteGuest(guestId: string): Promise<boolean> {
   await ensureMongoIndexes();
   const db = await getDatabase();
   const guests = db.collection<GuestRecord>("guests");
-  const result = await guests.deleteOne({ guestId });
-  return result.deletedCount === 1;
+  const nowIso = new Date().toISOString();
+  const result = await guests.updateOne(
+    {
+      guestId,
+      $or: [{ deletedAt: { $exists: false } }, { deletedAt: null }],
+    },
+    { $set: { deletedAt: nowIso } }
+  );
+  return result.modifiedCount === 1;
+}
+
+async function mongoRestoreGuest(guestId: string): Promise<boolean> {
+  await ensureMongoIndexes();
+  const db = await getDatabase();
+  const guests = db.collection<GuestRecord>("guests");
+  const result = await guests.updateOne(
+    { guestId, deletedAt: { $exists: true, $ne: null } },
+    { $unset: { deletedAt: "" } }
+  );
+  return result.modifiedCount === 1;
 }
 
 // ---------------------------------------------------------------------------
@@ -574,32 +624,40 @@ async function devQueryDashboard(
   query: GuestDashboardQuery
 ): Promise<GuestDashboardResult> {
   return withDevStoreLock(async (store) => {
-    const attendingCount = store.guests.filter(
+    const activeGuests = store.guests.filter((g) => !g.deletedAt);
+    const deletedGuests = store.guests.filter((g) => Boolean(g.deletedAt));
+
+    const attendingCount = activeGuests.filter(
       (g) => g.rsvpStatus === "attending"
     ).length;
-    const notAttendingCount = store.guests.filter(
+    const notAttendingCount = activeGuests.filter(
       (g) => g.rsvpStatus === "not_attending"
     ).length;
-    const skippedCount = store.guests.filter(
+    const skippedCount = activeGuests.filter(
       (g) => g.rsvpStatus === "skipped"
     ).length;
-    const pendingCount = store.guests.filter(
+    const pendingCount = activeGuests.filter(
       (g) => g.rsvpStatus === "pending"
     ).length;
-    const brideSideCount = store.guests.filter(
+    const brideSideCount = activeGuests.filter(
       (g) =>
         g.side === "bride" &&
         (g.rsvpStatus === "attending" || g.rsvpStatus === "not_attending")
     ).length;
-    const groomSideCount = store.guests.filter(
+    const groomSideCount = activeGuests.filter(
       (g) =>
         g.side === "groom" &&
         (g.rsvpStatus === "attending" || g.rsvpStatus === "not_attending")
     ).length;
 
-    let filtered = [...store.guests];
+    const isDeletedView = query.view === "deleted";
+    let filtered = isDeletedView ? [...deletedGuests] : [...activeGuests];
+
     if (query.status && query.status !== "all") {
       filtered = filtered.filter((g) => g.rsvpStatus === query.status);
+    }
+    if (query.side && query.side !== "all") {
+      filtered = filtered.filter((g) => g.side === query.side);
     }
     if (query.search?.trim()) {
       const q = query.search.trim().toLowerCase();
@@ -611,7 +669,11 @@ async function devQueryDashboard(
       );
     }
 
-    filtered.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    if (isDeletedView) {
+      filtered.sort((a, b) => (b.deletedAt || "").localeCompare(a.deletedAt || ""));
+    } else {
+      filtered.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    }
     const start = (query.page - 1) * query.limit;
     const pageRows = filtered.slice(start, start + query.limit);
 
@@ -626,6 +688,8 @@ async function devQueryDashboard(
           pendingCount,
           brideSideCount,
           groomSideCount,
+          totalActiveCount: activeGuests.length,
+          deletedCount: deletedGuests.length,
           totalResponded: attendingCount + notAttendingCount,
           updatedAt: new Date().toISOString(),
         },
@@ -641,6 +705,7 @@ async function devQueryDashboard(
           phone: r.phone ?? null,
           side: r.side ?? null,
           rsvpStatus: r.rsvpStatus,
+          deletedAt: r.deletedAt ?? null,
           createdAt: r.createdAt,
           updatedAt: r.updatedAt,
         })),
@@ -651,14 +716,35 @@ async function devQueryDashboard(
 
 async function devDeleteGuest(guestId: string): Promise<boolean> {
   return withDevStoreLock(async (store) => {
-    const idx = store.guests.findIndex((g) => g.guestId === guestId);
+    const idx = store.guests.findIndex(
+      (g) => g.guestId === guestId && !g.deletedAt
+    );
     if (idx === -1) {
       return { store, mutate: false, result: false };
     }
-    const nextGuests = [
-      ...store.guests.slice(0, idx),
-      ...store.guests.slice(idx + 1),
-    ];
+    const nowIso = new Date().toISOString();
+    const nextGuests = [...store.guests];
+    nextGuests[idx] = { ...nextGuests[idx], deletedAt: nowIso };
+    return {
+      store: { ...store, guests: nextGuests },
+      mutate: true,
+      result: true,
+    };
+  });
+}
+
+async function devRestoreGuest(guestId: string): Promise<boolean> {
+  return withDevStoreLock(async (store) => {
+    const idx = store.guests.findIndex(
+      (g) => g.guestId === guestId && Boolean(g.deletedAt)
+    );
+    if (idx === -1) {
+      return { store, mutate: false, result: false };
+    }
+    const nextGuests = [...store.guests];
+    const restored = { ...nextGuests[idx] };
+    delete restored.deletedAt;
+    nextGuests[idx] = restored;
     return {
       store: { ...store, guests: nextGuests },
       mutate: true,
@@ -732,6 +818,8 @@ export const guestRepository = {
       page: 1,
       limit: 5000,
       status: "all",
+      side: "all",
+      view: "active",
     });
     return res.records;
   },
@@ -741,5 +829,12 @@ export const guestRepository = {
       return mongoDeleteGuest(guestId);
     }
     return devDeleteGuest(guestId);
+  },
+
+  async restoreGuest(guestId: string): Promise<boolean> {
+    if (isMongoConfigured()) {
+      return mongoRestoreGuest(guestId);
+    }
+    return devRestoreGuest(guestId);
   },
 };

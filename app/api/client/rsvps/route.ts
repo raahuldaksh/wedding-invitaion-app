@@ -41,12 +41,25 @@ export async function GET(request: Request) {
     | "all"
     | GuestRsvpStatus;
 
+  const rawSide = url.searchParams.get("side") || "all";
+  const side = (rawSide === "bride" || rawSide === "groom" ? rawSide : "all") as
+    | "all"
+    | "bride"
+    | "groom";
+
+  const rawView = url.searchParams.get("view") || "active";
+  const view = (rawView === "deleted" ? "deleted" : "active") as
+    | "active"
+    | "deleted";
+
   try {
     const result = await guestRepository.queryDashboard({
       page,
       limit: 20,
       search,
       status,
+      side,
+      view,
     });
 
     return NextResponse.json(result, {
