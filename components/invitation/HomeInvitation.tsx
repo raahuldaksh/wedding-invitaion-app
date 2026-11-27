@@ -109,7 +109,7 @@ export function HomeInvitation() {
               >
                 Abhishek
               </span>{" "}
-              <span className="font-sans text-[0.85rem] xs:text-base sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-white tracking-normal align-middle mx-1.5 sm:mx-2.5 shrink-0 inline-block">
+              <span className="font-sans text-[0.7rem] xs:text-[0.825rem] sm:text-xl md:text-2xl lg:text-[1.85rem] font-semibold text-white tracking-normal align-middle mx-1.5 sm:mx-2.5 shrink-0 inline-block">
                 weds
               </span>{" "}
               <span
