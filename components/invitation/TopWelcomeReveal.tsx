@@ -57,42 +57,42 @@ function TypewriterGuestName({
     if (prefersReducedMotion || !activeUnicodeText) return;
 
     if (mode === "pausing") {
-      // 10 steady cursor blinks at 0.9s per blink = 9000ms
+      // 10 steady cursor blinks at 0.75s per blink = 7500ms
       const timer = setTimeout(() => {
         setMode("deleting");
-      }, 9000);
+      }, 7500);
       return () => clearTimeout(timer);
     }
 
     if (mode === "deleting") {
       if (graphemeCount > 0) {
-        // Calm, deliberate backspacing rhythm (160ms per grapheme)
+        // Balanced backspacing rhythm (115ms per grapheme)
         const timer = setTimeout(() => {
           setGraphemeCount((prev) => Math.max(0, prev - 1));
-        }, 160);
+        }, 115);
         return () => clearTimeout(timer);
       } else {
-        // Fully erased: pause, toggle language script, and begin typing
+        // Fully erased: pause briefly, toggle language script, and begin typing
         const timer = setTimeout(() => {
           setCurrentIsHi((prev) => !prev);
           setMode("typing");
-        }, 600);
+        }, 400);
         return () => clearTimeout(timer);
       }
     }
 
     if (mode === "typing") {
       if (graphemeCount < activeGraphemes.length) {
-        // Relaxed, readable typing pace (220ms per grapheme)
+        // Balanced, readable typing pace (155ms per grapheme)
         const timer = setTimeout(() => {
           setGraphemeCount((prev) => Math.min(activeGraphemes.length, prev + 1));
-        }, 220);
+        }, 155);
         return () => clearTimeout(timer);
       } else {
         // Fully typed: settle briefly then start 10-blink cycle
         const timer = setTimeout(() => {
           setMode("pausing");
-        }, 500);
+        }, 350);
         return () => clearTimeout(timer);
       }
     }
