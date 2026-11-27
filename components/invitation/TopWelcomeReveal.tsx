@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Check, Edit3 } from "lucide-react";
 import { WEDDING_CONTENT } from "@/content/wedding";
 import { useInvitation } from "@/components/providers/InvitationProvider";
 import { getGuestDisplayName } from "@/lib/client/transliterate-hi";
@@ -13,35 +12,138 @@ import {
   ShriGaneshMotif,
 } from "@/components/invitation/WeddingMotifs";
 
+function splitGraphemes(text: string): string[] {
+  if (!text) return [];
+  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+    const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+    return Array.from(segmenter.segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
+interface TypewriterGuestNameProps {
+  initialIsHi: boolean;
+  englishName: string;
+  hindiName: string;
+  prefersReducedMotion: boolean | null;
+}
+
+function TypewriterGuestName({
+  initialIsHi,
+  englishName,
+  hindiName,
+  prefersReducedMotion,
+}: TypewriterGuestNameProps) {
+  const [currentIsHi, setCurrentIsHi] = useState<boolean>(initialIsHi);
+  const [mode, setMode] = useState<"pausing" | "deleting" | "typing">("pausing");
+
+  const activeTargetText = currentIsHi ? hindiName : englishName;
+  const activeGraphemes = useMemo(
+    () => splitGraphemes(activeTargetText),
+    [activeTargetText]
+  );
+
+  const [graphemeCount, setGraphemeCount] = useState<number>(() =>
+    splitGraphemes(initialIsHi ? hindiName : englishName).length
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion || !activeTargetText) return;
+
+    if (mode === "pausing") {
+      // 9 cursor blinks at 0.6s per blink = 5400ms
+      const timer = setTimeout(() => {
+        setMode("deleting");
+      }, 5400);
+      return () => clearTimeout(timer);
+    }
+
+    if (mode === "deleting") {
+      if (graphemeCount > 0) {
+        const timer = setTimeout(() => {
+          setGraphemeCount((prev) => Math.max(0, prev - 1));
+        }, 50);
+        return () => clearTimeout(timer);
+      } else {
+        // Fully erased: pause briefly, toggle language script, and start typing
+        const timer = setTimeout(() => {
+          setCurrentIsHi((prev) => !prev);
+          setMode("typing");
+        }, 160);
+        return () => clearTimeout(timer);
+      }
+    }
+
+    if (mode === "typing") {
+      if (graphemeCount < activeGraphemes.length) {
+        const timer = setTimeout(() => {
+          setGraphemeCount((prev) => Math.min(activeGraphemes.length, prev + 1));
+        }, 75);
+        return () => clearTimeout(timer);
+      } else {
+        // Fully typed: switch to pausing mode
+        const timer = setTimeout(() => {
+          setMode("pausing");
+        }, 160);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [mode, graphemeCount, activeGraphemes.length, prefersReducedMotion, activeTargetText]);
+
+  const displayedSubstring = prefersReducedMotion
+    ? activeTargetText
+    : activeGraphemes.slice(0, graphemeCount).join("");
+
+  return (
+    <div className="inline-flex items-center justify-center text-center">
+      <p
+        className={
+          currentIsHi
+            ? "text-2xl sm:text-3xl font-semibold tracking-normal text-white leading-snug break-words"
+            : "font-script text-3xl sm:text-4xl text-white leading-tight break-words"
+        }
+        style={
+          currentIsHi
+            ? {
+                fontFamily:
+                  "var(--font-hindi-guest), var(--font-rozha), var(--font-devanagari), serif",
+              }
+            : undefined
+        }
+      >
+        {displayedSubstring}
+      </p>
+      {!prefersReducedMotion && (
+        <span
+          aria-hidden="true"
+          className="ml-1 inline-block h-[0.9em] w-[2.5px] align-middle bg-gold-400 animate-cursor-blink rounded-sm shadow-[0_0_8px_rgba(234,179,8,0.7)]"
+        />
+      )}
+    </div>
+  );
+}
+
 export function TopWelcomeReveal() {
   const {
     lang,
     guestName,
     guestNameHi,
-    setGuestNameHi,
     invitationId,
-    reopenWelcome,
   } = useInvitation();
   const prefersReducedMotion = useReducedMotion();
-  const [editingHi, setEditingHi] = useState(false);
-  const [hiDraft, setHiDraft] = useState("");
+
+  // Prepare English and Hindi versions
+  const englishName = useMemo(() => {
+    return guestName ? getGuestDisplayName(guestName, "en") : "";
+  }, [guestName]);
+
+  const hindiName = useMemo(() => {
+    return guestName ? getGuestDisplayName(guestName, "hi", guestNameHi) : "";
+  }, [guestName, guestNameHi]);
 
   if (!guestName && !invitationId) {
     return null;
   }
-
-  const displayedName = getGuestDisplayName(guestName, lang, guestNameHi);
-
-  const startEditHi = () => {
-    setHiDraft(guestNameHi || getGuestDisplayName(guestName, "hi"));
-    setEditingHi(true);
-  };
-
-  const saveEditHi = (e: React.FormEvent) => {
-    e.preventDefault();
-    setGuestNameHi(hiDraft);
-    setEditingHi(false);
-  };
 
   return (
     <section
@@ -88,7 +190,7 @@ export function TopWelcomeReveal() {
           </p>
         </motion.div>
 
-        {/* Step 2: Guest Name Reveal (English Script or Hindi Devanagari) */}
+        {/* Step 2: Guest Name Reveal with Typewriter Alternation & Blinking Cursor */}
         {guestName ? (
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
@@ -96,63 +198,13 @@ export function TopWelcomeReveal() {
             transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="mt-3.5 sm:mt-4 flex flex-col items-center px-6"
           >
-            {lang === "hi" && editingHi ? (
-              <form
-                onSubmit={saveEditHi}
-                className="flex items-center gap-2 max-w-xs w-full justify-center"
-              >
-                <input
-                  type="text"
-                  value={hiDraft}
-                  onChange={(e) => setHiDraft(e.target.value)}
-                  maxLength={80}
-                  aria-label="हिंदी नाम सुधारें"
-                  className="w-full rounded-lg border border-gold-500/60 bg-white px-2.5 py-1 text-center font-[family-name:var(--font-devanagari)] text-sm text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-500"
-                />
-                <button
-                  type="submit"
-                  aria-label="सहेजें"
-                  className="rounded-lg bg-gold-500 p-1.5 text-maroon-950 hover:bg-gold-400"
-                >
-                  <Check className="h-3.5 w-3.5" />
-                </button>
-              </form>
-            ) : (
-              <div className="inline-flex items-center gap-1.5">
-                <p
-                  className={
-                    lang === "hi"
-                      ? "text-2xl sm:text-3xl font-semibold tracking-normal text-white leading-snug break-words"
-                      : "font-script text-3xl sm:text-4xl text-white leading-tight break-words"
-                  }
-                  style={
-                    lang === "hi"
-                      ? {
-                          fontFamily:
-                            "var(--font-hindi-guest), var(--font-rozha), var(--font-devanagari), serif",
-                        }
-                      : undefined
-                  }
-                >
-                  {displayedName}
-                </p>
-                <button
-                  type="button"
-                  onClick={lang === "hi" ? startEditHi : reopenWelcome}
-                  title={
-                    lang === "hi"
-                      ? "हिंदी नाम सुधारें"
-                      : "Edit guest name"
-                  }
-                  aria-label={
-                    lang === "hi" ? "हिंदी नाम सुधारें" : "Edit guest name"
-                  }
-                  className="rounded-full p-1 text-gold-400/80 hover:bg-maroon-800 hover:text-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-                >
-                  <Edit3 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            )}
+            <TypewriterGuestName
+              key={`${lang}-${guestName}`}
+              initialIsHi={lang === "hi"}
+              englishName={englishName}
+              hindiName={hindiName}
+              prefersReducedMotion={prefersReducedMotion}
+            />
 
             <motion.div
               aria-hidden="true"
