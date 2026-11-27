@@ -110,8 +110,8 @@ function TypewriterGuestName({
       <p
         className={
           currentIsHi
-            ? "max-w-full font-normal text-white leading-relaxed tracking-normal text-2xl sm:text-3xl md:text-4xl"
-            : "max-w-full font-normal text-white leading-normal tracking-wide text-3xl sm:text-4xl md:text-5xl"
+            ? "max-w-full font-normal text-white leading-relaxed tracking-normal text-[16px] sm:text-[20px] md:text-[23px]"
+            : "max-w-full font-normal text-white leading-normal tracking-wide text-[32px] sm:text-[39px] md:text-[52px]"
         }
         style={{
           fontFamily: currentIsHi
