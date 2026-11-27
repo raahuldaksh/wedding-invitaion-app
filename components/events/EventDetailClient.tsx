@@ -241,23 +241,19 @@ export function EventDetailClient({ event }: { event: WeddingEvent }) {
 
           <div className="space-y-5">
             {/* Date */}
-            <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
-              <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
-                <Calendar className="h-4 w-4 text-maroon-800" aria-hidden="true" />
-                <span>{lang === "hi" ? "तिथि एवं दिन" : "Date & Day"}</span>
+            {event.status !== "awaiting_confirmation" ? (
+              <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
+                <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
+                  <Calendar className="h-4 w-4 text-maroon-800" aria-hidden="true" />
+                  <span>{lang === "hi" ? "तिथि एवं दिन" : "Date & Day"}</span>
+                </div>
+                <p className="mt-1.5 text-base sm:text-lg font-medium text-ink-900">
+                  {`${event.printedDate}${
+                    event.weekday ? ` · ${event.weekday[lang]}` : ""
+                  }`}
+                </p>
               </div>
-              <p className="mt-1.5 text-base sm:text-lg font-medium text-ink-900">
-                {event.status === "awaiting_confirmation"
-                  ? `${event.printedDate} — ${
-                      lang === "hi"
-                        ? "तिथि की पुष्टि प्रतीक्षित है"
-                        : "Date awaiting confirmation"
-                    }`
-                  : `${event.printedDate}${
-                      event.weekday ? ` · ${event.weekday[lang]}` : ""
-                    }`}
-              </p>
-            </div>
+            ) : null}
 
             {/* Confirmed Schedule (only rendered when confirmed) */}
             {event.scheduleItems.length > 0 ? (

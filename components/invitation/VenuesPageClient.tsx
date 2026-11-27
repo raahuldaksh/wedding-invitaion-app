@@ -61,7 +61,7 @@ export function VenuesPageClient() {
                   className="inline-flex items-center gap-2 rounded-full bg-maroon-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-maroon-800 transition-colors"
                 >
                   <MapPin className="h-4 w-4 text-gold-400" aria-hidden="true" />
-                  <span>{lang === "hi" ? "Google Maps में देखें" : "Open in Google Maps"}</span>
+                  <span>{lang === "hi" ? "मानचित्र खोलें" : "Open in Maps"}</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -81,7 +81,6 @@ export function VenuesPageClient() {
                   {WEDDING_CONTENT.locations.groomResidence.address[lang]}
                 </p>
                 <p className="mt-2 text-xs text-ink-700/80">
-                  GPS: {WEDDING_CONTENT.locations.groomResidence.coordinates} ·{" "}
                   {WEDDING_CONTENT.locations.groomResidence.note[lang]}
                 </p>
               </div>
@@ -94,7 +93,7 @@ export function VenuesPageClient() {
                   className="inline-flex items-center gap-2 rounded-full border border-maroon-900 px-5 py-2.5 text-xs font-semibold text-maroon-900 hover:bg-cream-100 transition-colors"
                 >
                   <MapPin className="h-4 w-4" aria-hidden="true" />
-                  <span>{lang === "hi" ? "निवास मानचित्र" : "Open Residence Map"}</span>
+                  <span>{lang === "hi" ? "मानचित्र खोलें" : "Open in Maps"}</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>

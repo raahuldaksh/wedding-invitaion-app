@@ -85,21 +85,21 @@ export function MainWeddingSection() {
               />
             </div>
 
-            <div className="mt-4 max-w-xs px-1">
+            <div className="mt-4 w-full max-w-[16rem] sm:max-w-[18rem] mx-auto px-2.5 sm:px-5 text-center">
               <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-700">
                 {lang === "hi" ? "वर" : "Groom"}
               </p>
-              <h3 className="mt-1 font-display text-lg sm:text-2xl font-semibold text-maroon-950">
+              <h3 className="mt-1 font-display text-lg sm:text-2xl font-semibold text-maroon-950 text-balance">
                 {lang === "hi"
                   ? "अभिषेक कुमार"
                   : "Abhishek Kumar"}
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-ink-900 leading-relaxed">
+              <p className="mt-1.5 text-xs sm:text-sm text-ink-900 leading-relaxed text-balance">
                 {lang === "hi"
                   ? "सत्येन्द्र प्रसाद एवं सुचिता देवी के द्वितीय सुपुत्र।"
                   : "Second son of Satyendra Prasad and Suchita Devi."}
               </p>
-              <p className="mt-1 text-[11px] sm:text-xs text-ink-700 leading-relaxed">
+              <p className="mt-1.5 text-[11px] sm:text-xs text-ink-700 leading-relaxed text-balance">
                 {lang === "hi"
                   ? "पारिवारिक पता: नवनीत नगर कॉलोनी, कमलदह पथ, मेहदीगंज, पटना-7"
                   : "Family address: Navneet Nagar Colony, Kamaldah Path, Mehdiganj, Patna-7."}
@@ -132,21 +132,21 @@ export function MainWeddingSection() {
               />
             </div>
 
-            <div className="mt-4 max-w-xs px-1">
+            <div className="mt-4 w-full max-w-[16rem] sm:max-w-[18rem] mx-auto px-2.5 sm:px-5 text-center">
               <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-700">
                 {lang === "hi" ? "वधू" : "Bride"}
               </p>
-              <h3 className="mt-1 font-display text-lg sm:text-2xl font-semibold text-maroon-950">
+              <h3 className="mt-1 font-display text-lg sm:text-2xl font-semibold text-maroon-950 text-balance">
                 {lang === "hi"
                   ? "दिव्या भारती"
                   : "Divya Bharti"}
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-ink-900 leading-relaxed">
+              <p className="mt-1.5 text-xs sm:text-sm text-ink-900 leading-relaxed text-balance">
                 {lang === "hi"
                   ? "मुन्ना प्रसाद एवं पिंकी देवी की प्रथम सुपुत्री।"
                   : "First daughter of Munna Prasad and Pinki Devi."}
               </p>
-              <p className="mt-1 text-[11px] sm:text-xs text-ink-700 leading-relaxed">
+              <p className="mt-1.5 text-[11px] sm:text-xs text-ink-700 leading-relaxed text-balance">
                 {lang === "hi"
                   ? "ग्राम: मुजफ्फरा, इस्लामपुर, नालंदा, बिहार"
                   : "Village: Mujafara (मुजफ्फरा), Islampur, Nalanda, Bihar."}

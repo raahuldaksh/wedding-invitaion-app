@@ -140,21 +140,21 @@ export function TopBar() {
                 ? "संगीत चलाएं"
                 : "Play music"
           }
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-gold-500/45 bg-maroon-950/92 px-3.5 text-xs font-medium text-cream-50 shadow-xl backdrop-blur-md hover:bg-maroon-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-500/45 bg-maroon-950/92 text-cream-50 shadow-xl backdrop-blur-md hover:bg-maroon-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
           {isMusicPlaying ? (
             <Music className="h-4 w-4 text-gold-400" aria-hidden="true" />
           ) : (
             <VolumeX className="h-4 w-4 text-cream-200/80" aria-hidden="true" />
           )}
-          <span>
+          <span className="sr-only">
             {isMusicPlaying
               ? lang === "hi"
-                ? "बंद"
-                : "Pause"
+                ? "संगीत बंद करें"
+                : "Mute sound"
               : lang === "hi"
-                ? "संगीत"
-                : "Sound"}
+                ? "संगीत चलाएं"
+                : "Unmute sound"}
           </span>
         </button>
       </div>
