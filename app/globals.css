@@ -81,6 +81,22 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
+@font-face {
+  font-family: "Clonesta Signature";
+  src: url("/fonts/ClonestaSignature-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ams Tushar";
+  src: url("/fonts/AmsTushar.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @keyframes cursorBlink {
   0%, 49% {
     opacity: 1;
@@ -91,7 +107,7 @@ body {
 }
 
 .animate-cursor-blink {
-  animation: cursorBlink 0.6s infinite;
+  animation: cursorBlink 0.65s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

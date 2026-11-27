@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { WEDDING_CONTENT } from "@/content/wedding";
 import { useInvitation } from "@/components/providers/InvitationProvider";
 import { getGuestDisplayName } from "@/lib/client/transliterate-hi";
+import { encodeForAmsTushar } from "@/lib/client/ams-tushar-encoder";
 import {
   BaraatMotif,
   CelebratoryPetals,
@@ -37,86 +38,93 @@ function TypewriterGuestName({
   const [currentIsHi, setCurrentIsHi] = useState<boolean>(initialIsHi);
   const [mode, setMode] = useState<"pausing" | "deleting" | "typing">("pausing");
 
-  const activeTargetText = currentIsHi ? hindiName : englishName;
+  // Track the underlying raw Unicode text for current mode
+  const activeUnicodeText = currentIsHi ? hindiName : englishName;
   const activeGraphemes = useMemo(
-    () => splitGraphemes(activeTargetText),
-    [activeTargetText]
+    () => splitGraphemes(activeUnicodeText),
+    [activeUnicodeText]
   );
 
   const [graphemeCount, setGraphemeCount] = useState<number>(() =>
     splitGraphemes(initialIsHi ? hindiName : englishName).length
   );
 
+  // Typewriter / backspace loop
   useEffect(() => {
-    if (prefersReducedMotion || !activeTargetText) return;
+    if (prefersReducedMotion || !activeUnicodeText) return;
 
     if (mode === "pausing") {
-      // 9 cursor blinks at 0.6s per blink = 5400ms
+      // 10 cursor blinks at 0.65s per blink = 6500ms
       const timer = setTimeout(() => {
         setMode("deleting");
-      }, 5400);
+      }, 6500);
       return () => clearTimeout(timer);
     }
 
     if (mode === "deleting") {
       if (graphemeCount > 0) {
+        // Natural human backspacing rhythm (~45ms per grapheme)
         const timer = setTimeout(() => {
           setGraphemeCount((prev) => Math.max(0, prev - 1));
-        }, 50);
+        }, 45);
         return () => clearTimeout(timer);
       } else {
-        // Fully erased: pause briefly, toggle language script, and start typing
+        // Fully erased: pause briefly, toggle language script, and begin typing
         const timer = setTimeout(() => {
           setCurrentIsHi((prev) => !prev);
           setMode("typing");
-        }, 160);
+        }, 220);
         return () => clearTimeout(timer);
       }
     }
 
     if (mode === "typing") {
       if (graphemeCount < activeGraphemes.length) {
+        // Natural human typing pace (~75ms per grapheme)
         const timer = setTimeout(() => {
           setGraphemeCount((prev) => Math.min(activeGraphemes.length, prev + 1));
         }, 75);
         return () => clearTimeout(timer);
       } else {
-        // Fully typed: switch to pausing mode
+        // Fully typed: pause briefly then start steady 10-blink cycle
         const timer = setTimeout(() => {
           setMode("pausing");
-        }, 160);
+        }, 200);
         return () => clearTimeout(timer);
       }
     }
-  }, [mode, graphemeCount, activeGraphemes.length, prefersReducedMotion, activeTargetText]);
+  }, [mode, graphemeCount, activeGraphemes.length, prefersReducedMotion, activeUnicodeText]);
 
-  const displayedSubstring = prefersReducedMotion
-    ? activeTargetText
+  // Unicode grapheme slice
+  const currentUnicodeSlice = prefersReducedMotion
+    ? activeUnicodeText
     : activeGraphemes.slice(0, graphemeCount).join("");
 
+  // Display-only encoding: encode into Ams Tushar for Hindi without touching stored data
+  const displayedText = currentIsHi
+    ? encodeForAmsTushar(currentUnicodeSlice)
+    : currentUnicodeSlice;
+
   return (
-    <div className="inline-flex items-center justify-center text-center">
+    <div className="inline-flex max-w-full items-center justify-center text-center">
       <p
         className={
           currentIsHi
-            ? "text-2xl sm:text-3xl font-semibold tracking-normal text-white leading-snug break-words"
-            : "font-script text-3xl sm:text-4xl text-white leading-tight break-words"
+            ? "max-w-full font-normal text-white leading-relaxed tracking-normal text-2xl sm:text-3xl md:text-4xl"
+            : "max-w-full font-normal text-white leading-normal tracking-wide text-3xl sm:text-4xl md:text-5xl"
         }
-        style={
-          currentIsHi
-            ? {
-                fontFamily:
-                  "var(--font-hindi-guest), var(--font-rozha), var(--font-devanagari), serif",
-              }
-            : undefined
-        }
+        style={{
+          fontFamily: currentIsHi
+            ? "'Ams Tushar', var(--font-rozha), var(--font-devanagari), serif"
+            : "'Clonesta Signature', var(--font-great-vibes), cursive",
+        }}
       >
-        {displayedSubstring}
+        {displayedText}
       </p>
       {!prefersReducedMotion && (
         <span
           aria-hidden="true"
-          className="ml-1 inline-block h-[0.9em] w-[2.5px] align-middle bg-gold-400 animate-cursor-blink rounded-sm shadow-[0_0_8px_rgba(234,179,8,0.7)]"
+          className="ml-1.5 inline-block h-[0.85em] w-[2px] sm:w-[2.5px] align-middle bg-white animate-cursor-blink rounded-full shadow-[0_0_4px_rgba(255,255,255,0.85)]"
         />
       )}
     </div>
@@ -196,7 +204,7 @@ export function TopWelcomeReveal() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3.5 sm:mt-4 flex flex-col items-center px-6"
+            className="mt-3.5 sm:mt-4 flex flex-col items-center px-4"
           >
             <TypewriterGuestName
               key={`${lang}-${guestName}`}
