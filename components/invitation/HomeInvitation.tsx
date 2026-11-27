@@ -97,10 +97,10 @@ export function HomeInvitation() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
-              className="mt-3 text-4xl sm:text-6xl lg:text-7xl font-normal leading-tight tracking-wide"
+              className="mt-3 flex items-center justify-center flex-nowrap whitespace-nowrap text-[1.65rem] xs:text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-tight tracking-wide select-none"
             >
               <span
-                className="text-[#f7e3a1]"
+                className="text-[#f7e3a1] inline-block shrink-0"
                 style={{
                   fontFamily: "var(--font-hiragenda)",
                   textShadow:
@@ -109,11 +109,11 @@ export function HomeInvitation() {
               >
                 Abhishek
               </span>{" "}
-              <span className="font-sans text-xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-normal align-middle mx-1">
+              <span className="font-sans text-[0.85rem] xs:text-base sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-white tracking-normal align-middle mx-1.5 sm:mx-2.5 shrink-0 inline-block">
                 weds
               </span>{" "}
               <span
-                className="text-[#f7e3a1]"
+                className="text-[#f7e3a1] inline-block shrink-0"
                 style={{
                   fontFamily: "var(--font-hiragenda)",
                   textShadow:

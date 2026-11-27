@@ -246,7 +246,7 @@ export function WelcomeReveal() {
             </p>
 
             {/* Real-time Handwritten / Devanagari Name Reveal */}
-            <div className="mt-2.5 min-h-[3.25rem] sm:min-h-[3.75rem] flex flex-col items-center justify-center px-4">
+            <div className="mt-4 sm:mt-5 min-h-[3.25rem] sm:min-h-[3.75rem] flex flex-col items-center justify-center px-4">
               <p
                 aria-live="polite"
                 className={

@@ -94,7 +94,7 @@ export function TopWelcomeReveal() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-1.5 flex flex-col items-center px-6"
+            className="mt-3.5 sm:mt-4 flex flex-col items-center px-6"
           >
             {lang === "hi" && editingHi ? (
               <form
