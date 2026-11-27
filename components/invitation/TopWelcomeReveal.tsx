@@ -57,42 +57,42 @@ function TypewriterGuestName({
     if (prefersReducedMotion || !activeUnicodeText) return;
 
     if (mode === "pausing") {
-      // 10 cursor blinks at 0.65s per blink = 6500ms
+      // 10 steady cursor blinks at 0.9s per blink = 9000ms
       const timer = setTimeout(() => {
         setMode("deleting");
-      }, 6500);
+      }, 9000);
       return () => clearTimeout(timer);
     }
 
     if (mode === "deleting") {
       if (graphemeCount > 0) {
-        // Natural human backspacing rhythm (~45ms per grapheme)
+        // Calm, deliberate backspacing rhythm (160ms per grapheme)
         const timer = setTimeout(() => {
           setGraphemeCount((prev) => Math.max(0, prev - 1));
-        }, 45);
+        }, 160);
         return () => clearTimeout(timer);
       } else {
-        // Fully erased: pause briefly, toggle language script, and begin typing
+        // Fully erased: pause, toggle language script, and begin typing
         const timer = setTimeout(() => {
           setCurrentIsHi((prev) => !prev);
           setMode("typing");
-        }, 220);
+        }, 600);
         return () => clearTimeout(timer);
       }
     }
 
     if (mode === "typing") {
       if (graphemeCount < activeGraphemes.length) {
-        // Natural human typing pace (~75ms per grapheme)
+        // Relaxed, readable typing pace (220ms per grapheme)
         const timer = setTimeout(() => {
           setGraphemeCount((prev) => Math.min(activeGraphemes.length, prev + 1));
-        }, 75);
+        }, 220);
         return () => clearTimeout(timer);
       } else {
-        // Fully typed: pause briefly then start steady 10-blink cycle
+        // Fully typed: settle briefly then start 10-blink cycle
         const timer = setTimeout(() => {
           setMode("pausing");
-        }, 200);
+        }, 500);
         return () => clearTimeout(timer);
       }
     }

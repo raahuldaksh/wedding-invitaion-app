@@ -131,7 +131,7 @@ body {
 }
 
 .animate-cursor-blink {
-  animation: cursorBlink 0.65s infinite;
+  animation: cursorBlink 0.9s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
