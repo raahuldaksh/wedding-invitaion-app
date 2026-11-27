@@ -151,7 +151,7 @@ export const WEDDING_CONTENT = {
     wellWishers: [
       { en: "Satyendra Prasad", hi: "सत्येन्द्र प्रसाद" },
       { en: "Upendra Prasad", hi: "उपेन्द्र प्रसाद" },
-      { en: "Pami / Pammi Devi", hi: "पम्मी देवी" },
+      { en: "Pammi Devi", hi: "पम्मी देवी" },
     ],
     darshanabhilashi: {
       en: "Jitendra Ku., Karan, Dheeraj, Anil Pr., Jitendra Pr., Sonu Pr., Sanskar, Adarsh, Surya, Piyush, and entire family",
@@ -236,8 +236,8 @@ export const WEDDING_CONTENT = {
         hi: "शुभ विवाह एवं वर-वधू स्वागत",
       },
       subtitle: {
-        en: "Wedding ceremony, Barat departure & Preeti Bhoj",
-        hi: "पाणिग्रहण संस्कार, बारात प्रस्थान एवं प्रीतिभोज",
+        en: "Wedding ceremony, Barat departure & Pratibhoj",
+        hi: "पाणिग्रहण संस्कार, बारात प्रस्थान एवं प्रतिभोज",
       },
       dateIso: "2026-12-10",
       printedDate: "10-12-2026",
@@ -246,8 +246,8 @@ export const WEDDING_CONTENT = {
         hi: "गुरुवार",
       },
       timeSummary: {
-        en: "Barat 6:00 PM · Preeti Bhoj 7:00 PM onwards",
-        hi: "बारात प्रस्थान सायं 6:00 बजे · प्रीतिभोज सायं 7:00 बजे से",
+        en: "Barat 6:00 PM · Pratibhoj 7:00 PM onwards",
+        hi: "बारात प्रस्थान सायं 6:00 बजे · प्रतिभोज सायं 7:00 बजे से",
       },
       scheduleItems: [
         {
@@ -262,8 +262,8 @@ export const WEDDING_CONTENT = {
         },
         {
           label: {
-            en: "Preeti Bhoj (Wedding Feast)",
-            hi: "प्रीतिभोज",
+            en: "Pratibhoj (Wedding Feast)",
+            hi: "प्रतिभोज",
           },
           time: {
             en: "7:00 PM onwards",

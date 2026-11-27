@@ -212,7 +212,7 @@ export function MainWeddingSection() {
                     <Clock className="mt-0.5 h-4 w-4 text-gold-400 shrink-0" aria-hidden="true" />
                     <p className="text-xs leading-relaxed">
                       <strong className="text-gold-400">
-                        {lang === "hi" ? "प्रीतिभोज: " : "Preeti Bhoj: "}
+                        {lang === "hi" ? "प्रतिभोज: " : "Pratibhoj: "}
                       </strong>
                       {lang === "hi"
                         ? "सायं 7:00 बजे से"

@@ -10,7 +10,7 @@ This document reconciles the initial planning package with `user given detail.md
   1. `dhanbatti` — धनबट्टी (Dhanbatti): date pending (`......-12-2026`).
   2. `matkor` — मटकौर (Matkor): `2026-12-08` (Tuesday / मंगलवार), no time supplied.
   3. `mandapachhadan-haldi-kalash` — मंडपाच्छादन एवं हल्दी कलश (Mandapachhadan & Haldi Kalash): `2026-12-09` (Wednesday / बुधवार), no time supplied.
-  4. `wedding` — शुभ विवाह एवं वर-वधू स्वागत (Wedding & Bride-Groom Welcome): `2026-12-10` (Thursday / गुरुवार), Barat departs groom's residence at 6:00 PM by private vehicle; Preeti Bhoj (प्रीतिभोज) from 7:00 PM onwards at Sangeeta Banquet Hall.
+  4. `wedding` — शुभ विवाह एवं वर-वधू स्वागत (Wedding & Bride-Groom Welcome): `2026-12-10` (Thursday / गुरुवार), Barat departs groom's residence at 6:00 PM by private vehicle; Pratibhoj (प्रतिभोज) from 7:00 PM onwards at Sangeeta Banquet Hall.
 - **Locations (Confirmed):**
   - Groom's residence: Navneet Nagar Colony, Kamaldah Path, Mehdiganj, Patna, Bihar – 800007, India (`25.590695, 85.206630`, https://www.google.com/maps?q=25.590695,85.206630).
   - Wedding venue: Sangeeta Banquet Hall, Near Deepnagar Mor, Akhilesh Nagar Chauraha, Kamaldah Path, Mehdiganj, Patna City, Bihar, India. (`25.5942993, 85.2039218` / `25°35'39.5"N, 85°12'14.1"E`, https://www.google.com/maps/place/25.5942993,85.2039218, original link https://maps.app.goo.gl/fothJmGZ7DZNgQjc6).
@@ -19,5 +19,5 @@ This document reconciles the initial planning package with `user given detail.md
 ## Pending / Unconfirmed Items
 - Exact date/time for Dhanbatti (`......-12-2026`).
 - Timings for Matkor and Mandapachhadan & Haldi Kalash.
-- Confirmation of `Pami` vs `Pammi` Devi spelling.
+- Confirmation of `Pammi Devi` spelling — confirmed as **Pammi Devi** (पम्मी देवी).
 - Approved couple/event photos, story milestones, and licensed music track.
