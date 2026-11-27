@@ -48,7 +48,7 @@
   --font-sans: var(--font-jakarta), var(--font-devanagari), sans-serif;
   --font-script: var(--font-great-vibes), var(--font-rozha), var(--font-devanagari), cursive;
   --font-hiragenda: "Hiragenda", var(--font-cormorant), serif;
-  --font-ams-aakash: "AmsAakash", var(--font-devanagari), serif;
+  --font-hindi-guest: var(--font-rozha), var(--font-devanagari), serif;
 }
 
 html {

@@ -129,7 +129,7 @@ export function TopWelcomeReveal() {
                     lang === "hi"
                       ? {
                           fontFamily:
-                            "var(--font-ams-aakash), var(--font-devanagari), serif",
+                            "var(--font-hindi-guest), var(--font-rozha), var(--font-devanagari), serif",
                         }
                       : undefined
                   }

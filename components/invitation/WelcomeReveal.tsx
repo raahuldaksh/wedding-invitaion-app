@@ -258,15 +258,15 @@ export function WelcomeReveal() {
                   lang === "hi"
                     ? {
                         fontFamily:
-                          "var(--font-ams-aakash), var(--font-devanagari), serif",
+                          "var(--font-hindi-guest), var(--font-rozha), var(--font-devanagari), serif",
                       }
                     : undefined
                 }
               >
                 {writtenName}
                 {stage === "opening" &&
-                !prefersReducedMotion &&
-                typedCount < displayedCardName.length ? (
+                  !prefersReducedMotion &&
+                  typedCount < displayedCardName.length ? (
                   <span
                     aria-hidden="true"
                     className="ml-0.5 inline-block h-7 w-0.5 animate-pulse bg-gold-700 align-middle"
@@ -279,7 +279,7 @@ export function WelcomeReveal() {
                 animate={{
                   scaleX:
                     stage === "opening" &&
-                    (prefersReducedMotion || typedCount > 0)
+                      (prefersReducedMotion || typedCount > 0)
                       ? 1
                       : 0,
                 }}
@@ -296,7 +296,7 @@ export function WelcomeReveal() {
                 animate={{
                   opacity:
                     stage === "opening" &&
-                    (prefersReducedMotion || typedCount >= displayedCardName.length)
+                      (prefersReducedMotion || typedCount >= displayedCardName.length)
                       ? 1
                       : 0,
                   scale: 1,
