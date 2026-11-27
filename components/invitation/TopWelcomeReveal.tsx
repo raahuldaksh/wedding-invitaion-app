@@ -119,12 +119,12 @@ function TypewriterGuestName({
         className={
           currentIsHi
             ? "max-w-full font-semibold text-white leading-relaxed tracking-normal text-[20px] sm:text-[24px] md:text-[28px]"
-            : "max-w-full font-semibold text-white leading-normal tracking-wide break-words text-[38px] sm:text-[47px] md:text-[62px]"
+            : "max-w-full font-semibold text-white leading-snug tracking-wide break-words text-[24px] sm:text-[28px] md:text-[34px]"
         }
         style={{
           fontFamily: currentIsHi
             ? "'Ams Minar', 'Ams Tushar', var(--font-rozha), var(--font-devanagari), serif"
-            : "'Clonesta Signature', var(--font-great-vibes), cursive",
+            : "'Revx Neue', var(--font-jakarta), sans-serif",
           textShadow: "0 0 0.4px rgba(255, 255, 255, 0.35)",
         }}
       >

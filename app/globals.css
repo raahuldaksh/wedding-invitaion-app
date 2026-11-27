@@ -82,6 +82,22 @@ body {
 }
 
 @font-face {
+  font-family: "Revx Neue";
+  src: url("/fonts/RevxNeueDemo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Revx Neue";
+  src: url("/fonts/RevxNeueDemo-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Clonesta Signature";
   src: url("/fonts/ClonestaSignature-Regular.ttf") format("truetype");
   font-weight: normal;
