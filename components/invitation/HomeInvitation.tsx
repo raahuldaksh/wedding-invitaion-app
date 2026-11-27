@@ -524,26 +524,6 @@ export function HomeInvitation() {
             </a>
           </div>
         </div>
-        <p className="mt-3 text-[10px] text-cream-200/55">
-          Music by{" "}
-          <a
-            href="https://pixabay.com/users/leberch-42823964/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=584474"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-gold-400"
-          >
-            Nikita Kondrashev
-          </a>{" "}
-          from{" "}
-          <a
-            href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=584474"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-gold-400"
-          >
-            Pixabay
-          </a>
-        </p>
       </footer>
     </div>
   );
