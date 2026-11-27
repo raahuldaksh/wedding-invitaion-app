@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Hiragenda";
+  src: url("/fonts/Hiragenda.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --maroon-950: #2a060b;
   --maroon-900: #4c0d16;
@@ -31,6 +39,7 @@
   --font-display: var(--font-cormorant), var(--font-cinzel), var(--font-rozha), var(--font-devanagari), serif;
   --font-sans: var(--font-jakarta), var(--font-devanagari), sans-serif;
   --font-script: var(--font-great-vibes), var(--font-rozha), var(--font-devanagari), cursive;
+  --font-hiragenda: "Hiragenda", var(--font-cormorant), serif;
 }
 
 html {

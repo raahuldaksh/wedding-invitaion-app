@@ -43,7 +43,7 @@ export function HomeInvitation() {
           {/* 2. HERO */}
           <section
             id="home"
-            className="relative overflow-hidden bg-transparent px-4 py-12 sm:py-16 lg:py-20 text-center text-cream-50"
+            className="relative overflow-hidden bg-transparent px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20 text-center text-cream-50"
           >
           <GoldenParticles />
 
@@ -71,7 +71,7 @@ export function HomeInvitation() {
             <ShehnaiMotif className="h-9 w-9" />
           </motion.div>
 
-          <div className="relative z-10 mx-auto max-w-3xl">
+          <div className="relative z-10 mx-auto max-w-2xl px-2 sm:px-0">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -97,13 +97,15 @@ export function HomeInvitation() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
-              className="mt-3 font-display text-4xl sm:text-6xl lg:text-7xl font-semibold text-white leading-tight"
+              className="mt-3 text-4xl sm:text-6xl lg:text-7xl font-normal text-white leading-tight tracking-wide"
             >
-              Abhishek{" "}
-              <span className="font-script text-4xl sm:text-6xl font-normal text-gold-400">
+              <span style={{ fontFamily: "var(--font-hiragenda)" }}>Abhishek</span>
+              {" "}
+              <span className="font-script text-3xl sm:text-5xl font-normal text-gold-400 italic">
                 weds
-              </span>{" "}
-              Divya
+              </span>
+              {" "}
+              <span style={{ fontFamily: "var(--font-hiragenda)" }}>Divya</span>
             </motion.h1>
 
             <motion.div
