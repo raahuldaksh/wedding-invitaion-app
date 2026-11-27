@@ -110,13 +110,15 @@ function TypewriterGuestName({
       <p
         className={
           currentIsHi
-            ? "max-w-full font-normal text-white leading-relaxed tracking-normal text-[16px] sm:text-[20px] md:text-[23px]"
+            ? "max-w-full font-light text-cream-100/90 leading-relaxed tracking-normal text-[16px] sm:text-[20px] md:text-[23px] antialiased"
             : "max-w-full font-normal text-white leading-normal tracking-wide text-[32px] sm:text-[39px] md:text-[52px]"
         }
         style={{
           fontFamily: currentIsHi
             ? "'Ams Tushar', var(--font-rozha), var(--font-devanagari), serif"
             : "'Clonesta Signature', var(--font-great-vibes), cursive",
+          fontWeight: currentIsHi ? 300 : 400,
+          fontSynthesis: "none",
         }}
       >
         {displayedText}
