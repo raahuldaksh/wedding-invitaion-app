@@ -220,6 +220,24 @@ export function EventDetailClient({ event }: { event: WeddingEvent }) {
             <p className="mt-2 max-w-xl text-sm sm:text-base text-cream-100/90">
               {event.subtitle[lang]}
             </p>
+
+            {/* Warm Welcome Greeting */}
+            <p className="mt-3 max-w-lg text-xs sm:text-sm font-medium italic text-gold-300/95 leading-relaxed">
+              {event.welcomeSentence[lang]}
+            </p>
+
+            {/* Event Sher / Shayari */}
+            <div className="mt-4 max-w-md mx-auto rounded-2xl border border-gold-400/30 bg-black/25 px-4 py-3 backdrop-blur-sm">
+              <p
+                className={`text-xs sm:text-sm font-medium leading-relaxed whitespace-pre-line ${
+                  lang === "hi"
+                    ? "font-[family-name:var(--font-devanagari)] text-gold-200"
+                    : "font-serif italic text-cream-100"
+                }`}
+              >
+                {event.sher[lang]}
+              </p>
+            </div>
           </motion.div>
 
           {event.accentMotif === "mandap" ? (
@@ -240,23 +258,58 @@ export function EventDetailClient({ event }: { event: WeddingEvent }) {
           <OrnamentDivider className="mb-6" />
 
           <div className="space-y-5">
+            {/* Ceremony Description */}
+            <div className="rounded-2xl border border-gold-500/30 bg-cream-100/40 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-maroon-900">
+                {lang === "hi" ? "मांगलिक प्रसंग" : "About the Ceremony"}
+              </p>
+              <p className="mt-2 text-sm text-ink-900 leading-relaxed">
+                {event.description[lang]}
+              </p>
+            </div>
+
             {/* Date */}
-            {event.status !== "awaiting_confirmation" ? (
+            <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
+                <Calendar className="h-4 w-4 text-maroon-800" aria-hidden="true" />
+                <span>{lang === "hi" ? "तिथि एवं दिन" : "Date & Day"}</span>
+              </div>
+              <p className="mt-1.5 text-base sm:text-lg font-medium text-ink-900">
+                {event.slug === "dhanbatti" ? (
+                  <>
+                    <span className="font-mono font-semibold text-maroon-950">XX-12-2026</span>
+                    <span className="ml-2 text-xs text-ink-700 italic">
+                      ({lang === "hi" ? "संकेतक — निर्धारण उपरांत बदला जाएगा" : "Placeholder — to be replaced once confirmed"})
+                    </span>
+                  </>
+                ) : (
+                  `${event.printedDate}${
+                    event.weekday ? ` · ${event.weekday[lang]}` : ""
+                  }`
+                )}
+              </p>
+            </div>
+
+            {/* Timing / Schedule */}
+            {event.slug === "dhanbatti" ? (
               <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
                 <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
-                  <Calendar className="h-4 w-4 text-maroon-800" aria-hidden="true" />
-                  <span>{lang === "hi" ? "तिथि एवं दिन" : "Date & Day"}</span>
+                  <Clock className="h-4 w-4 text-maroon-800" aria-hidden="true" />
+                  <span>{lang === "hi" ? "समय निर्धारण" : "Time & Schedule"}</span>
                 </div>
-                <p className="mt-1.5 text-base sm:text-lg font-medium text-ink-900">
-                  {`${event.printedDate}${
-                    event.weekday ? ` · ${event.weekday[lang]}` : ""
-                  }`}
+                <p className="mt-1.5 text-sm font-medium text-ink-900">
+                  <span className="font-mono font-semibold text-maroon-950">XX hr XX min</span>
+                  <span className="ml-2 text-xs text-ink-700 italic">
+                    ({lang === "hi" ? "संकेतक — समय निर्धारण उपरांत बदला जाएगा" : "Placeholder — to be replaced once confirmed"})
+                  </span>
+                </p>
+                <p className="mt-2 text-xs text-ink-700 leading-relaxed">
+                  {lang === "hi"
+                    ? "परिवार द्वारा समय सारिणी निश्चित होने पर यहाँ अद्यतन की जाएगी।"
+                    : "The family will share the confirmed ceremony timing in due course."}
                 </p>
               </div>
-            ) : null}
-
-            {/* Confirmed Schedule (only rendered when confirmed) */}
-            {event.scheduleItems.length > 0 ? (
+            ) : event.scheduleItems.length > 0 ? (
               <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
                 <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
                   <Clock className="h-4 w-4 text-maroon-800" aria-hidden="true" />
@@ -276,9 +329,21 @@ export function EventDetailClient({ event }: { event: WeddingEvent }) {
                   ))}
                 </ul>
               </div>
-            ) : null}
+            ) : (
+              <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
+                <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
+                  <Clock className="h-4 w-4 text-maroon-800" aria-hidden="true" />
+                  <span>{lang === "hi" ? "समय विवरण" : "Ceremony Timing"}</span>
+                </div>
+                <p className="mt-1.5 text-sm text-ink-700">
+                  {lang === "hi"
+                    ? "समय निर्धारण की जानकारी परिवार द्वारा शीघ्र साझा की जाएगी।"
+                    : "Ceremony timing will be shared by the family later."}
+                </p>
+              </div>
+            )}
 
-            {/* Confirmed Venue & Maps (only rendered when venue is confirmed) */}
+            {/* Location / Venue */}
             {event.venue ? (
               <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
                 <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
@@ -343,7 +408,19 @@ export function EventDetailClient({ event }: { event: WeddingEvent }) {
                   ) : null}
                 </div>
               </div>
-            ) : null}
+            ) : (
+              <div className="rounded-2xl border border-gold-500/30 bg-cream-100/60 p-5">
+                <div className="flex items-center gap-2.5 text-sm font-semibold text-maroon-900">
+                  <MapPin className="h-4 w-4 text-maroon-800" aria-hidden="true" />
+                  <span>{lang === "hi" ? "स्थल विवरण" : "Location"}</span>
+                </div>
+                <p className="mt-1.5 text-sm text-ink-700">
+                  {lang === "hi"
+                    ? "स्थान का विवरण परिवार द्वारा बाद में साझा किया जाएगा।"
+                    : "Venue details will be shared by the family later."}
+                </p>
+              </div>
+            )}
 
             {/* Calendar Actions */}
             <div className="rounded-2xl border border-gold-500/30 bg-cream-100/40 p-5">
@@ -419,7 +496,7 @@ export function EventDetailClient({ event }: { event: WeddingEvent }) {
                 href="/#rsvp"
                 className="inline-flex items-center rounded-full bg-gold-500 px-7 py-2.5 text-xs sm:text-sm font-semibold text-maroon-950 hover:bg-gold-400 transition-colors"
               >
-                {lang === "hi" ? "उपस्थिति दर्ज करें (RSVP)" : "Respond to RSVP"}
+                {lang === "hi" ? "उपस्थिति दर्ज करें" : "Confirm Attendance"}
               </Link>
             </div>
           </div>

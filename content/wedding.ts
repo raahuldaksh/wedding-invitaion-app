@@ -10,6 +10,12 @@ export interface WeddingEvent {
   id: string;
   name: BilingualText;
   subtitle: BilingualText;
+  welcomeSentence: BilingualText;
+  sher: {
+    hi: string;
+    en: string;
+  };
+  description: BilingualText;
   dateIso: string | null;
   printedDate: string;
   weekday: BilingualText | null;
@@ -170,10 +176,25 @@ export const WEDDING_CONTENT = {
         en: "Pre-wedding auspicious ritual",
         hi: "मांगलिक पूर्व-विवाह अनुष्ठान",
       },
+      welcomeSentence: {
+        en: "We cordially invite you to join us in invoking divine blessings during the sacred Dhanbatti ceremony.",
+        hi: "मांगलिक धनबट्टी अनुष्ठान में देवी-देवताओं के पावन आह्वान एवं आशीर्वाद हेतु आप सादर आमंत्रित हैं।",
+      },
+      sher: {
+        hi: "मंगलगान से गूंज रहा हर कोना, खुशियों का आगाज़ है,\nआशीर्वाद से आपके सजता, हमारे घर का हर साज़ है।",
+        en: "Every corner resonates with festive chants, marking a joyful start,\nYour blessings bring melody and grace to every beat of our heart.",
+      },
+      description: {
+        en: "Dhanbatti marks the auspicious spiritual commencement of wedding rituals with traditional paddy blessings and ancestral prayers. Specific timings and location will be shared by the family once finalized.",
+        hi: "धनबट्टी का पावन अनुष्ठान धान के दानों और मंगल मंत्रों से विवाह उत्सव का आध्यात्मिक शुभारंभ करता है। इसकी निश्चित तिथि, समय एवं स्थल की जानकारी परिवार द्वारा शीघ्र साझा की जाएगी।",
+      },
       dateIso: null,
-      printedDate: "......-12-2026",
+      printedDate: "XX-12-2026",
       weekday: null,
-      timeSummary: null,
+      timeSummary: {
+        en: "XX hr XX min (Placeholder — schedule to be confirmed)",
+        hi: "XX hr XX min (संकेतक — समय निर्धारण उपरांत साझा किया जाएगा)",
+      },
       scheduleItems: [],
       venue: null,
       status: "awaiting_confirmation",
@@ -191,13 +212,28 @@ export const WEDDING_CONTENT = {
         en: "Traditional ceremonial earth-blessing ritual",
         hi: "पारंपरिक मटकौर पूजन",
       },
+      welcomeSentence: {
+        en: "Step into the joy of age-old traditions as we gather for the sacred Matkor earth-worship ritual.",
+        hi: "पारंपरिक रीति-रिवाजों और लोकगीतों के बीच पावन मटकौर पूजन में आपकी गरिमामयी उपस्थिति प्रार्थनीय है।",
+      },
+      sher: {
+        hi: "माटी की सौंधी खुशबू में, गीतों का रस घोला है,\nसगे-संबंधियों के संग आज, उत्सव का रंग खोला है।",
+        en: "In the sweet fragrance of sacred earth, folk melodies gently blend,\nWith family and cherished loved ones, joyous celebrations ascend.",
+      },
+      description: {
+        en: "Matkor is an affectionate ritual where women worship Mother Earth and collect blessed soil for the wedding hearth. The family will share ceremony timings and venue details in due course.",
+        hi: "मटकौर में मातृशक्ति द्वारा मंगल गीतों के साथ धरती पूजन कर पावन मिट्टी लाई जाती है। इस अनुष्ठान के निश्चित समय एवं स्थान की सूचना परिवार द्वारा यथासमय प्रेषित की जाएगी।",
+      },
       dateIso: "2026-12-08",
       printedDate: "08-12-2026",
       weekday: {
         en: "Tuesday",
         hi: "मंगलवार",
       },
-      timeSummary: null,
+      timeSummary: {
+        en: "Timing will be shared by the family later",
+        hi: "समय विवरण परिवार द्वारा बाद में साझा किया जाएगा",
+      },
       scheduleItems: [],
       venue: null,
       status: "confirmed",
@@ -215,13 +251,28 @@ export const WEDDING_CONTENT = {
         en: "Sacred mandap canopy & turmeric blessings",
         hi: "मंडप स्थापना एवं हल्दी कलश अनुष्ठान",
       },
+      welcomeSentence: {
+        en: "Come celebrate the joyous radiance of Haldi and the consecration of the sacred wedding mandap.",
+        hi: "मंडप की पावन छांव और हल्दी की शुभ आभा के साथ प्रेम और आशीर्वाद के इस उत्सव में आपका स्वागत है।",
+      },
+      sher: {
+        hi: "हल्दी का पीला रंग लाया, सुख-सौभाग्य का संदेश,\nप्रेम, उमंग और नेह से महके, वर-वधू का पावन देश।",
+        en: "Golden turmeric brings tidings of auspicious grace and peace,\nMay love, joy, and lasting harmony in the couple's life increase.",
+      },
+      description: {
+        en: "A vibrant day of sanctifying the mandap canopy followed by applying auspicious turmeric and holy kalash rituals. Specific timings and location will be communicated by the family.",
+        hi: "मंडप की पवित्र स्थापना और हल्दी कलश के सुगंधित लेप का यह मांगलिक दिन नई शुरुआत का प्रतीक है। निश्चित समय एवं स्थल परिवार द्वारा बाद में बताया जाएगा।",
+      },
       dateIso: "2026-12-09",
       printedDate: "09-12-2026",
       weekday: {
         en: "Wednesday",
         hi: "बुधवार",
       },
-      timeSummary: null,
+      timeSummary: {
+        en: "Timing will be shared by the family later",
+        hi: "समय विवरण परिवार द्वारा बाद में साझा किया जाएगा",
+      },
       scheduleItems: [],
       venue: null,
       status: "confirmed",
@@ -239,6 +290,18 @@ export const WEDDING_CONTENT = {
         en: "Wedding ceremony, Barat departure & Pratibhoj",
         hi: "पाणिग्रहण संस्कार, बारात प्रस्थान एवं प्रतिभोज",
       },
+      welcomeSentence: {
+        en: "With heartfelt warmth and affection, we welcome you to witness the sacred union and bestow your blessings.",
+        hi: "वर-वधू के सात वचनों और पाणिग्रहण संस्कार के साक्षी बन नवदंपति को शुभाशीष प्रदान करने हेतु आप सादर आमंत्रित हैं।",
+      },
+      sher: {
+        hi: "दो दिलों का पावन संगम, सात फेरों का यह बंधन,\nआपके स्नेहिल आशीष से, महक उठेगा यह जीवन।",
+        en: "Two hearts unite in sacred vows, seven steps in devotion bound,\nWith your affectionate presence and blessings, their world with joy is crowned.",
+      },
+      description: {
+        en: "The grand wedding ceremony featuring the joyous Barat procession departing from the groom's residence, followed by Var-Vadhu Swagat, Pratibhoj, and traditional Vedic marriage rites at Sangeeta Banquet Hall.",
+        hi: "वर निवास से प्रस्थान करने वाली भव्य बारात, संगीता बैंक्वेट हॉल में वर-वधू स्वागत, प्रीतिभोज एवं वैदिक मन्त्रोच्चार के बीच पाणिग्रहण संस्कार का मुख्य वैवाहिक समारोह।",
+      },
       dateIso: "2026-12-10",
       printedDate: "10-12-2026",
       weekday: {
@@ -252,8 +315,8 @@ export const WEDDING_CONTENT = {
       scheduleItems: [
         {
           label: {
-            en: "Barat Departure (from Groom's Residence by private vehicle)",
-            hi: "बारात प्रस्थान (वर निवास से निजी वाहन द्वारा)",
+            en: "Barat Departure (from Groom's Residence by private vehicle to Sangeeta Banquet Hall)",
+            hi: "बारात प्रस्थान (वर निवास से निजी वाहन द्वारा संगीता बैंक्वेट हॉल हेतु)",
           },
           time: {
             en: "6:00 PM",
