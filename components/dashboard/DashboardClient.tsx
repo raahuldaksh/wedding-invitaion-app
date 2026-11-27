@@ -4,7 +4,17 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SignOutButton } from "@clerk/nextjs";
-import { Download, ExternalLink, LogOut, MapPin, RefreshCw, Search } from "lucide-react";
+import {
+  AlertTriangle,
+  Download,
+  ExternalLink,
+  LogOut,
+  MapPin,
+  RefreshCw,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react";
 import { WEDDING_CONTENT } from "@/content/wedding";
 
 type GuestRsvpStatus = "pending" | "attending" | "not_attending" | "skipped";
@@ -76,6 +86,12 @@ export function DashboardClient({ hostEmail }: { hostEmail: string }) {
   const [data, setData] = useState<DashboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState<RsvpRecord | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [notice, setNotice] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   const fetchPage = useCallback(
     async (
@@ -133,6 +149,62 @@ export function DashboardClient({ hostEmail }: { hostEmail: string }) {
     setLoading(true);
     setError("");
     void fetchPage(targetPage, search, statusFilter);
+  };
+
+  const handleDeleteGuest = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setNotice(null);
+
+    try {
+      const res = await fetch(
+        `/api/client/rsvps/${encodeURIComponent(deleteTarget.guestId)}`,
+        {
+          method: "DELETE",
+          cache: "no-store",
+        }
+      );
+
+      if (res.status === 401 || res.status === 403) {
+        router.push("/client/sign-in");
+        return;
+      }
+
+      const json = await res.json().catch(() => null);
+      if (!res.ok) {
+        setNotice({
+          type: "error",
+          message:
+            json?.error || "Unable to delete guest record. Please try again.",
+        });
+        setDeleteTarget(null);
+        return;
+      }
+
+      const deletedName = deleteTarget.guestName;
+      const deletedId = deleteTarget.guestId;
+      setDeleteTarget(null);
+      setNotice({
+        type: "success",
+        message: `Deleted invitation and RSVP for ${deletedName} (${deletedId}).`,
+      });
+
+      const nextPage =
+        data && data.records.length === 1 && page > 1 ? page - 1 : page;
+      if (nextPage !== page) {
+        setPage(nextPage);
+      } else {
+        await fetchPage(nextPage, search, statusFilter);
+      }
+    } catch {
+      setNotice({
+        type: "error",
+        message: "Network error while deleting guest record. Please try again.",
+      });
+      setDeleteTarget(null);
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
@@ -344,6 +416,28 @@ export function DashboardClient({ hostEmail }: { hostEmail: string }) {
           </div>
         </div>
 
+        {/* Deletion Feedback Notice */}
+        {notice ? (
+          <div
+            role="status"
+            className={`mt-4 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs font-medium ${
+              notice.type === "success"
+                ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                : "border-red-300 bg-red-50 text-red-900"
+            }`}
+          >
+            <span>{notice.message}</span>
+            <button
+              type="button"
+              onClick={() => setNotice(null)}
+              aria-label="Dismiss message"
+              className="rounded p-1 hover:bg-black/5"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
+
         {/* Records */}
         <section aria-label="Guest Records" className="mt-4">
           {loading && !data ? (
@@ -381,6 +475,17 @@ export function DashboardClient({ hostEmail }: { hostEmail: string }) {
                       </span>
                       <span>{new Date(rec.updatedAt).toLocaleString()}</span>
                     </div>
+                    <div className="mt-3 flex justify-end border-t border-gold-500/15 pt-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(rec)}
+                        aria-label={`Delete ${rec.guestName} (${rec.guestId})`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50/70 px-3 py-1.5 text-xs font-semibold text-red-800 hover:bg-red-100"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -396,6 +501,7 @@ export function DashboardClient({ hostEmail }: { hostEmail: string }) {
                       <th className="px-4 py-3">Side</th>
                       <th className="px-4 py-3">Status</th>
                       <th className="px-4 py-3">Updated</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gold-500/20">
@@ -418,6 +524,18 @@ export function DashboardClient({ hostEmail }: { hostEmail: string }) {
                         </td>
                         <td className="px-4 py-3 text-xs text-ink-700">
                           {new Date(rec.updatedAt).toLocaleString()}
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(rec)}
+                            title={`Delete ${rec.guestName}`}
+                            aria-label={`Delete ${rec.guestName} (${rec.guestId})`}
+                            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50/60 px-2.5 py-1 text-xs font-semibold text-red-800 transition-colors hover:bg-red-100 hover:text-red-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Delete</span>
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -455,6 +573,65 @@ export function DashboardClient({ hostEmail }: { hostEmail: string }) {
           ) : null}
         </section>
       </main>
+
+      {/* Delete Confirmation Dialog */}
+      {deleteTarget ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-guest-dialog-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-gold-500/40 bg-white p-6 shadow-xl">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-700">
+                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h2
+                  id="delete-guest-dialog-title"
+                  className="font-display text-base font-bold text-maroon-950"
+                >
+                  Delete Guest Invitation?
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
+                  Deleting removes this guest&apos;s invitation and associated RSVP
+                  response from the active guest list. This action cannot be undone.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 rounded-xl border border-gold-500/30 bg-cream-50 px-4 py-3 text-xs">
+              <p className="font-semibold text-ink-900">
+                {deleteTarget.guestName}
+              </p>
+              <p className="mt-0.5 font-mono text-maroon-900">
+                Guest ID: {deleteTarget.guestId}
+              </p>
+            </div>
+
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                disabled={deleting}
+                className="rounded-lg border border-gold-500/50 bg-white px-4 py-2 text-xs font-semibold text-ink-900 hover:bg-cream-100 disabled:opacity-60"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleDeleteGuest()}
+                disabled={deleting}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-red-700 px-4 py-2 text-xs font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{deleting ? "Deleting..." : "Delete Guest"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

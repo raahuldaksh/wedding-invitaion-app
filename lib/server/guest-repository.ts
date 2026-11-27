@@ -378,6 +378,14 @@ async function mongoQueryDashboard(
   };
 }
 
+async function mongoDeleteGuest(guestId: string): Promise<boolean> {
+  await ensureMongoIndexes();
+  const db = await getDatabase();
+  const guests = db.collection<GuestRecord>("guests");
+  const result = await guests.deleteOne({ guestId });
+  return result.deletedCount === 1;
+}
+
 // ---------------------------------------------------------------------------
 // Development-Only Persistent Local File Repository (when MONGODB_URI is unset)
 // ---------------------------------------------------------------------------
@@ -641,6 +649,24 @@ async function devQueryDashboard(
   });
 }
 
+async function devDeleteGuest(guestId: string): Promise<boolean> {
+  return withDevStoreLock(async (store) => {
+    const idx = store.guests.findIndex((g) => g.guestId === guestId);
+    if (idx === -1) {
+      return { store, mutate: false, result: false };
+    }
+    const nextGuests = [
+      ...store.guests.slice(0, idx),
+      ...store.guests.slice(idx + 1),
+    ];
+    return {
+      store: { ...store, guests: nextGuests },
+      mutate: true,
+      result: true,
+    };
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Public Repository Facade
 // ---------------------------------------------------------------------------
@@ -708,5 +734,12 @@ export const guestRepository = {
       status: "all",
     });
     return res.records;
+  },
+
+  async deleteGuest(guestId: string): Promise<boolean> {
+    if (isMongoConfigured()) {
+      return mongoDeleteGuest(guestId);
+    }
+    return devDeleteGuest(guestId);
   },
 };
