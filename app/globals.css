@@ -8,6 +8,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "AmsAakash";
+  src: url("/fonts/AmsAakash.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --maroon-950: #2a060b;
   --maroon-900: #4c0d16;
@@ -40,6 +48,7 @@
   --font-sans: var(--font-jakarta), var(--font-devanagari), sans-serif;
   --font-script: var(--font-great-vibes), var(--font-rozha), var(--font-devanagari), cursive;
   --font-hiragenda: "Hiragenda", var(--font-cormorant), serif;
+  --font-ams-aakash: "AmsAakash", var(--font-devanagari), serif;
 }
 
 html {

@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Languages } from "lucide-react";
 import { WEDDING_CONTENT } from "@/content/wedding";
 import { useInvitation } from "@/components/providers/InvitationProvider";
-import { transliterateNameToHindi } from "@/lib/client/transliterate-hi";
+import { getGuestDisplayName } from "@/lib/client/transliterate-hi";
 import {
   BaraatMotif,
   CelebratoryPetals,
@@ -39,10 +39,11 @@ export function WelcomeReveal() {
   const canOpen = trimmedName.length > 0 && !submitting;
   const displayId = assignedId || invitationId;
 
-  const displayedCardName =
-    lang === "hi"
-      ? guestNameHi || transliterateNameToHindi(trimmedName)
-      : trimmedName;
+  const displayedCardName = getGuestDisplayName(
+    trimmedName,
+    lang,
+    guestNameHi
+  );
 
   // Real-time character-by-character handwriting reveal once card opens
   useEffect(() => {
@@ -250,8 +251,16 @@ export function WelcomeReveal() {
                 aria-live="polite"
                 className={
                   lang === "hi"
-                    ? "font-[family-name:var(--font-devanagari)] text-3xl sm:text-4xl font-semibold tracking-normal text-maroon-900 leading-snug break-words"
+                    ? "text-3xl sm:text-4xl font-semibold tracking-normal text-maroon-900 leading-snug break-words"
                     : "font-script text-4xl sm:text-5xl text-maroon-900 leading-snug break-words"
+                }
+                style={
+                  lang === "hi"
+                    ? {
+                        fontFamily:
+                          "var(--font-ams-aakash), var(--font-devanagari), serif",
+                      }
+                    : undefined
                 }
               >
                 {writtenName}

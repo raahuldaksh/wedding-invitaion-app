@@ -97,15 +97,31 @@ export function HomeInvitation() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
-              className="mt-3 text-4xl sm:text-6xl lg:text-7xl font-normal text-white leading-tight tracking-wide"
+              className="mt-3 text-4xl sm:text-6xl lg:text-7xl font-normal leading-tight tracking-wide"
             >
-              <span style={{ fontFamily: "var(--font-hiragenda)" }}>Abhishek</span>
-              {" "}
-              <span className="font-script text-3xl sm:text-5xl font-normal text-gold-400 italic">
+              <span
+                className="text-[#f7e3a1]"
+                style={{
+                  fontFamily: "var(--font-hiragenda)",
+                  textShadow:
+                    "0 0 16px rgba(247, 227, 161, 0.45), 0 0 32px rgba(212, 175, 55, 0.28), 0 2px 4px rgba(42, 6, 11, 0.8)",
+                }}
+              >
+                Abhishek
+              </span>{" "}
+              <span className="font-sans text-xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-normal align-middle mx-1">
                 weds
+              </span>{" "}
+              <span
+                className="text-[#f7e3a1]"
+                style={{
+                  fontFamily: "var(--font-hiragenda)",
+                  textShadow:
+                    "0 0 16px rgba(247, 227, 161, 0.45), 0 0 32px rgba(212, 175, 55, 0.28), 0 2px 4px rgba(42, 6, 11, 0.8)",
+                }}
+              >
+                Divya
               </span>
-              {" "}
-              <span style={{ fontFamily: "var(--font-hiragenda)" }}>Divya</span>
             </motion.h1>
 
             <motion.div

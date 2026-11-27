@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Check, Edit3 } from "lucide-react";
 import { WEDDING_CONTENT } from "@/content/wedding";
 import { useInvitation } from "@/components/providers/InvitationProvider";
-import { transliterateNameToHindi } from "@/lib/client/transliterate-hi";
+import { getGuestDisplayName } from "@/lib/client/transliterate-hi";
 import {
   BaraatMotif,
   CelebratoryPetals,
@@ -30,12 +30,10 @@ export function TopWelcomeReveal() {
     return null;
   }
 
-  const autoHindiName = transliterateNameToHindi(guestName);
-  const displayedName =
-    lang === "hi" ? guestNameHi || autoHindiName : guestName;
+  const displayedName = getGuestDisplayName(guestName, lang, guestNameHi);
 
   const startEditHi = () => {
-    setHiDraft(guestNameHi || autoHindiName);
+    setHiDraft(guestNameHi || getGuestDisplayName(guestName, "hi"));
     setEditingHi(true);
   };
 
@@ -124,8 +122,16 @@ export function TopWelcomeReveal() {
                 <p
                   className={
                     lang === "hi"
-                      ? "font-[family-name:var(--font-devanagari)] text-2xl sm:text-3xl font-semibold tracking-normal text-white leading-snug break-words"
+                      ? "text-2xl sm:text-3xl font-semibold tracking-normal text-white leading-snug break-words"
                       : "font-script text-3xl sm:text-4xl text-white leading-tight break-words"
+                  }
+                  style={
+                    lang === "hi"
+                      ? {
+                          fontFamily:
+                            "var(--font-ams-aakash), var(--font-devanagari), serif",
+                        }
+                      : undefined
                   }
                 >
                   {displayedName}
