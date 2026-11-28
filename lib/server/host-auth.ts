@@ -11,9 +11,24 @@ export function isClerkConfigured(): boolean {
   );
 }
 
+function getAllowedHostEmails(): Set<string> {
+  const rawList = [
+    process.env.HOST_EMAILS || "",
+    process.env.HOST_EMAIL || "",
+  ].join(",");
+
+  const emails = rawList
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+
+  return new Set(emails);
+}
+
 export function isHostIdentityConfigured(): boolean {
-  return Boolean(
-    process.env.HOST_EMAIL?.trim() || process.env.HOST_USER_ID?.trim()
+  return (
+    getAllowedHostEmails().size > 0 ||
+    Boolean(process.env.HOST_USER_ID?.trim())
   );
 }
 
@@ -45,25 +60,22 @@ export async function requireApprovedHost(): Promise<HostAuthResult> {
     "";
 
   const expectedUserId = process.env.HOST_USER_ID?.trim();
-  const expectedEmail = process.env.HOST_EMAIL?.trim().toLowerCase();
+  const allowedEmails = getAllowedHostEmails();
 
   const matchesUserId = Boolean(expectedUserId && userId === expectedUserId);
-  const matchesEmail = Boolean(
-    expectedEmail &&
-      user.emailAddresses.some(
-        (e) =>
-          e.emailAddress.toLowerCase() === expectedEmail &&
-          e.verification?.status === "verified"
-      )
-  );
+  const matchedVerifiedEmail = user.emailAddresses.find(
+    (e) =>
+      allowedEmails.has(e.emailAddress.trim().toLowerCase()) &&
+      e.verification?.status === "verified"
+  )?.emailAddress;
 
-  if (!matchesUserId && !matchesEmail) {
+  if (!matchesUserId && !matchedVerifiedEmail) {
     return { status: "forbidden", email: primaryEmail };
   }
 
   return {
     status: "authorized",
     userId,
-    email: primaryEmail || expectedEmail || userId,
+    email: primaryEmail || matchedVerifiedEmail || userId,
   };
 }
