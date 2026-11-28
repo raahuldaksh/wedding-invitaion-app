@@ -2,7 +2,15 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, CheckCircle2, HeartHandshake, Send, Sparkles, X } from "lucide-react";
+import {
+  Check,
+  CheckCircle2,
+  HeartHandshake,
+  Languages,
+  Send,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { useInvitation } from "@/components/providers/InvitationProvider";
 import { formatGuestName } from "@/lib/client/transliterate-hi";
 import { OrnamentDivider } from "@/components/invitation/Ornament";
@@ -21,7 +29,8 @@ function isValidIndianPhone(raw: string): boolean {
 }
 
 export function RsvpSection() {
-  const { lang, guestName: savedGuestName, browserToken } = useInvitation();
+  const { lang, toggleLang, guestName: savedGuestName, browserToken } =
+    useInvitation();
   const prefersReducedMotion = useReducedMotion();
 
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -39,8 +48,18 @@ export function RsvpSection() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [popupMessage, setPopupMessage] = useState<string | null>(null);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [savedChoice, setSavedChoice] = useState<ResponseChoice | null>(null);
+
+  const popupMessage = useMemo(() => {
+    if (!isPopupOpen || !savedChoice) return null;
+    if (savedChoice === "attending") {
+      return lang === "hi" ? "जश्न में मिलते हैं!" : "See you there!";
+    }
+    return lang === "hi"
+      ? "आपकी शुभकामनाएँ अनमोल हैं।"
+      : "Your wishes mean everything.";
+  }, [isPopupOpen, savedChoice, lang]);
 
   const guestName = draftGuestName ?? savedGuestName;
   const trimmedName = guestName.trim();
@@ -154,15 +173,7 @@ export function RsvpSection() {
 
       setStatus("success");
       setSavedChoice(choice);
-      const confirmationText =
-        choice === "attending"
-          ? lang === "hi"
-            ? "जश्न में मिलते हैं!"
-            : "See you there!"
-          : lang === "hi"
-            ? "आपकी शुभकामनाएँ अनमोल हैं।"
-            : "Your wishes mean everything.";
-      setPopupMessage(confirmationText);
+      setIsPopupOpen(true);
     } catch {
       setStatus("error");
       setErrorMessage(
@@ -255,8 +266,28 @@ export function RsvpSection() {
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 onSubmit={handleSubmit}
                 noValidate
-                className="mt-6 space-y-5"
+                className="mt-5 space-y-5"
               >
+                {/* Compact Global Language Toggle */}
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={toggleLang}
+                    aria-label={
+                      lang === "hi"
+                        ? "Switch language to English"
+                        : "भाषा हिंदी में बदलें"
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/50 bg-white/85 px-3 py-1 text-xs font-medium text-maroon-900 shadow-xs transition-colors hover:border-maroon-800/50 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 cursor-pointer"
+                  >
+                    <Languages
+                      className="h-3.5 w-3.5 text-gold-700"
+                      aria-hidden="true"
+                    />
+                    <span>{lang === "hi" ? "English" : "हिंदी"}</span>
+                  </button>
+                </div>
+
                 {/* 1. Guest Name */}
                 <div>
                   <label
@@ -487,7 +518,7 @@ export function RsvpSection() {
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
-            onClick={() => setPopupMessage(null)}
+            onClick={() => setIsPopupOpen(false)}
           >
             <motion.div
               role="dialog"
@@ -506,7 +537,7 @@ export function RsvpSection() {
             >
               <button
                 type="button"
-                onClick={() => setPopupMessage(null)}
+                onClick={() => setIsPopupOpen(false)}
                 aria-label={lang === "hi" ? "बंद करें" : "Close"}
                 className="absolute right-3 top-3 rounded-full p-1 text-cream-200/70 hover:bg-maroon-900 hover:text-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
               >
