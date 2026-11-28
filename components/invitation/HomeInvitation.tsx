@@ -470,6 +470,11 @@ export function HomeInvitation() {
         </div>
         <div className="mt-4 flex flex-col items-center gap-2.5 border-t border-gold-500/15 pt-4 text-[11px] text-cream-200/75">
           <p>© 2026 Designed &amp; developed by Rahul Daaksh</p>
+          <p>
+            {lang === "hi"
+              ? "आइए, कुछ यादगार बनाएँ।"
+              : "Let’s build something unforgettable."}
+          </p>
           <div className="flex items-center justify-center gap-4">
             <a
               href="https://www.linkedin.com/in/rahulinsilico/"
@@ -523,22 +528,15 @@ export function HomeInvitation() {
               <span className="sr-only">Instagram — rahulinselico</span>
             </a>
           </div>
-          <div className="mt-1 flex flex-col items-center gap-2">
-            <p className="font-display text-xs tracking-wide text-cream-100/90">
-              {lang === "hi"
-                ? "आइए, कुछ यादगार बनाएँ।"
-                : "Let’s build something unforgettable."}
-            </p>
-            <a
-              href="https://www.instagram.com/rahulinselico/?hl=en"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/50 bg-maroon-900/80 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-gold-400 transition-colors hover:bg-gold-500 hover:text-maroon-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-            >
-              <span>{lang === "hi" ? "जुड़ें" : "Let’s Connect"}</span>
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </div>
+          <a
+            href="https://www.instagram.com/rahulinselico/?hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/50 bg-maroon-900/80 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-gold-400 transition-colors hover:bg-gold-500 hover:text-maroon-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+          >
+            <span>{lang === "hi" ? "जुड़ें" : "Let’s Connect"}</span>
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
         </div>
       </footer>
     </div>
