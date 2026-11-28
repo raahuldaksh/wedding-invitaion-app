@@ -111,13 +111,13 @@ export function RsvpSection() {
   }> = [
     {
       value: "attending",
-      en: "Join the Celebration",
-      hi: "समारोह में शामिल होंगे",
+      en: "Yes, I will join the celebration.",
+      hi: "हाँ, मैं शामिल होऊँगा/होऊँगी",
     },
     {
       value: "not_attending",
-      en: "Unable to Attend",
-      hi: "उपस्थित नहीं हो पाएँगे",
+      en: "Sorry, I am unable to join the celebration.",
+      hi: "नहीं, मैं उपस्थित नहीं हो पाऊँगा/पाऊँगी",
     },
   ];
 
@@ -379,10 +379,11 @@ export function RsvpSection() {
                     aria-label={
                       lang === "hi" ? "आपकी उपस्थिति" : "Your Response"
                     }
-                    className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                    className="mt-2 grid grid-cols-1 gap-2.5"
                   >
                     {choices.map((opt) => {
                       const active = choice === opt.value;
+                      const isPositive = opt.value === "attending";
                       return (
                         <button
                           key={opt.value}
@@ -393,10 +394,14 @@ export function RsvpSection() {
                             setChoice(opt.value);
                             if (status === "error") setStatus("idle");
                           }}
-                          className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-xs sm:text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
+                          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-xs sm:text-sm font-medium transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
                             active
-                              ? "border-maroon-900 bg-maroon-900 text-cream-50 shadow-md"
-                              : "border-gold-500/45 bg-white/85 text-maroon-950 hover:bg-white"
+                              ? isPositive
+                                ? "border-maroon-900 bg-gradient-to-r from-maroon-900 to-maroon-800 text-cream-50 ring-2 ring-gold-500/60 shadow-md"
+                                : "border-maroon-900 bg-maroon-900 text-cream-50 shadow-md"
+                              : isPositive
+                                ? "border-gold-500/65 bg-gradient-to-r from-[#fffdf7] to-[#fdf6e4] text-maroon-950 hover:border-gold-600 hover:bg-white shadow-xs"
+                                : "border-gold-500/45 bg-white/85 text-maroon-950 hover:bg-white"
                           }`}
                         >
                           <span
