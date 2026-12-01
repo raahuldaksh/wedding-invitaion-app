@@ -52,7 +52,7 @@ export function WelcomeReveal() {
     if (prefersReducedMotion) {
       const doneTimer = window.setTimeout(() => {
         setStage("closing");
-      }, 6000);
+      }, 4000);
       return () => window.clearTimeout(doneTimer);
     }
 
@@ -73,10 +73,10 @@ export function WelcomeReveal() {
         setTypedCount(current);
         if (current >= total) {
           if (intervalId !== null) window.clearInterval(intervalId);
-          // Hold complete invitation card on screen for 6 seconds before continuing
+          // Hold complete invitation card on screen for 4 seconds before continuing
           finishTimer = window.setTimeout(() => {
             setStage("closing");
-          }, 6000);
+          }, 4000);
         }
       }, perCharMs);
     }, startDelay);
