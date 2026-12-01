@@ -1,31 +1,31 @@
 /**
- * Display-only encoder for AMS Tushar font.
- * AMS Tushar is a legacy ASCII-mapped calligraphy font.
+ * Display-only encoder for AMS fonts (AMS Minar / AMS Tushar).
+ * AMS fonts are legacy ASCII-mapped calligraphy fonts.
  * This encoder converts standard Unicode Devanagari text (or grapheme slices)
- * into AMS Tushar glyph sequences for on-screen presentation without modifying
+ * into AMS glyph sequences for on-screen presentation without modifying
  * the underlying stored guest data.
  */
 
-const CONSONANTS: Record<string, string> = {
+const MINAR_CONSONANTS: Record<string, string> = {
   क: "k",
   ख: "K",
   ग: "g",
-  घ: "q",
+  घ: "G",
   ङ: "q",
-  च: "C",
-  छ: "G",
+  च: "c",
+  छ: "C",
   ज: "j",
   झ: "z",
   ञ: "j",
-  ट: "c",
-  ठ: "o",
-  ड: "d",
+  ट: "o",
+  ठ: "O",
+  ड: "w",
   ढ: "D",
   ण: "N",
   त: "t",
-  थ: "L",
-  द: "v",
-  ध: "w",
+  थ: "Y",
+  द: "d",
+  ध: "q",
   न: "n",
   प: "p",
   फ: "f",
@@ -35,18 +35,18 @@ const CONSONANTS: Record<string, string> = {
   य: "y",
   र: "r",
   ल: "l",
-  व: "V",
+  व: "v",
   श: "M",
   ष: "S",
   स: "s",
   ह: "h",
-  क्ष: "H",
+  क्ष: "Q",
   त्र: "P",
   ज्ञ: "J",
   श्र: "Q",
 };
 
-const VOWELS: Record<string, string> = {
+const MINAR_VOWELS: Record<string, string> = {
   अ: "A",
   आ: "Aa",
   इ: "AI",
@@ -54,18 +54,18 @@ const VOWELS: Record<string, string> = {
   उ: "W",
   ऊ: "Wa",
   ऋ: "R",
-  ए: "Y",
-  ऐ: "Ye",
+  ए: "e",
+  ऐ: "E",
   ओ: "Aae",
   औ: "AaE",
 };
 
-const MATRAS: Record<string, string> = {
+const MINAR_MATRAS: Record<string, string> = {
   "\u093e": "a", // ा
   "\u093f": "I", // ि
   "\u0940": "i", // ी
   "\u0941": "u", // ु
-  "\u0942": "U", // ू
+  "\u0942": "x", // ू
   "\u0943": "\u25d8", // ृ
   "\u0947": "e", // े
   "\u0948": "E", // ै
@@ -105,12 +105,12 @@ export function encodeForAmsTushar(devanagariText: string): string {
 
     const char = devanagariText[i];
 
-    if (VOWELS[char]) {
-      out.push(VOWELS[char]);
-    } else if (CONSONANTS[char]) {
-      out.push(CONSONANTS[char]);
-    } else if (MATRAS[char]) {
-      out.push(MATRAS[char]);
+    if (MINAR_VOWELS[char]) {
+      out.push(MINAR_VOWELS[char]);
+    } else if (MINAR_CONSONANTS[char]) {
+      out.push(MINAR_CONSONANTS[char]);
+    } else if (MINAR_MATRAS[char]) {
+      out.push(MINAR_MATRAS[char]);
     } else if (char === "\u094d") {
       // Devanagari virama / halant
       out.push("X");
@@ -125,3 +125,5 @@ export function encodeForAmsTushar(devanagariText: string): string {
 
   return out.join("");
 }
+
+export const encodeForAmsMinar = encodeForAmsTushar;

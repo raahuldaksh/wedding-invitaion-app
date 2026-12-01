@@ -188,49 +188,44 @@ export function RsvpSection() {
     <section
       id="rsvp"
       aria-labelledby="rsvp-heading"
-      className="mx-auto max-w-xl px-4 py-12 sm:px-6"
+      className="mx-auto max-w-md sm:max-w-lg px-4 pt-1 pb-5 sm:px-6 sm:pt-2 sm:pb-6"
     >
-      <div className="royal-card-border relative overflow-hidden rounded-3xl border border-gold-500/45 bg-gradient-to-b from-[#faf4e8] via-[#f7eedc] to-[#f2e5ce] p-6 sm:p-8 shadow-xl">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 rounded-2xl border border-gold-500/25"
-        />
-
+      <div className="relative bg-transparent px-2 py-3 sm:px-4 sm:py-4">
         <div className="relative z-10">
           <div className="text-center">
-            <div className="flex items-center justify-center gap-2 text-maroon-900">
-              <KalashMotif className="h-6 w-6 text-gold-700" />
-              <HeartHandshake className="h-6 w-6" aria-hidden="true" />
+            <div className="flex items-center justify-center gap-2 text-gold-400">
+              <KalashMotif className="h-4 w-4 sm:h-5 sm:w-5 text-gold-400" />
+              <HeartHandshake className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </div>
             <h2
               id="rsvp-heading"
-              className={`mt-2 text-2xl sm:text-3xl font-semibold text-maroon-950 ${
+              className={`mt-1.5 text-xl sm:text-2xl font-semibold text-gold-400 ${
                 lang === "hi"
                   ? "font-[family-name:var(--font-devanagari)] tracking-normal"
-                  : "font-display"
+                  : "font-display tracking-wide"
               }`}
             >
               {lang === "hi"
                 ? "क्या आप हमारे साथ शामिल होंगे?"
                 : "Will You Join Us?"}
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-ink-700">
+            <p className="mt-1 text-xs sm:text-[13px] text-cream-200/85">
               {lang === "hi"
                 ? "कृपया समारोह में अपनी उपस्थिति के बारे में बताएं।"
                 : "Please share your response so the family can plan your welcome."}
             </p>
-            <OrnamentDivider className="mt-3" />
+            <OrnamentDivider className="mt-2.5 opacity-75" />
           </div>
 
           <AnimatePresence mode="wait">
             {!isFormOpen ? (
               <motion.div
                 key="rsvp-trigger"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
-                className="mt-6 flex justify-center"
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+                className="mt-4 flex justify-center"
               >
                 <motion.button
                   type="button"
@@ -238,10 +233,10 @@ export function RsvpSection() {
                   whileTap={
                     prefersReducedMotion ? undefined : { scale: 0.98 }
                   }
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-maroon-900 to-maroon-800 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-md transition-all hover:from-maroon-950 hover:to-maroon-900 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 cursor-pointer"
+                  className="inline-flex w-auto items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 px-4 py-2 text-xs sm:text-sm font-semibold text-maroon-950 shadow-md transition-all hover:from-gold-400 hover:to-gold-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 cursor-pointer"
                 >
                   <Sparkles
-                    className="h-4 w-4 text-gold-400"
+                    className="h-3.5 w-3.5 text-maroon-950"
                     aria-hidden="true"
                   />
                   <span>
@@ -255,18 +250,18 @@ export function RsvpSection() {
                 initial={
                   prefersReducedMotion
                     ? false
-                    : { opacity: 0, y: 10 }
+                    : { opacity: 0, y: 8 }
                 }
                 animate={{ opacity: 1, y: 0 }}
                 exit={
                   prefersReducedMotion
                     ? undefined
-                    : { opacity: 0, y: -6 }
+                    : { opacity: 0, y: -4 }
                 }
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 onSubmit={handleSubmit}
                 noValidate
-                className="mt-5 space-y-5"
+                className="mt-4 space-y-3.5 border-t border-gold-500/20 pt-3.5"
               >
                 {/* Compact Global Language Toggle */}
                 <div className="flex justify-end">
@@ -278,10 +273,10 @@ export function RsvpSection() {
                         ? "Switch language to English"
                         : "भाषा हिंदी में बदलें"
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/50 bg-white/85 px-3 py-1 text-xs font-medium text-maroon-900 shadow-xs transition-colors hover:border-maroon-800/50 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-maroon-900/70 px-2.5 py-1 text-[11px] font-medium text-gold-400 transition-colors hover:border-gold-400 hover:bg-maroon-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 cursor-pointer"
                   >
                     <Languages
-                      className="h-3.5 w-3.5 text-gold-700"
+                      className="h-3 w-3 text-gold-400"
                       aria-hidden="true"
                     />
                     <span>{lang === "hi" ? "English" : "हिंदी"}</span>
@@ -292,7 +287,7 @@ export function RsvpSection() {
                 <div>
                   <label
                     htmlFor="rsvp-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-maroon-900"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-gold-400/90"
                   >
                     {lang === "hi" ? "अतिथि का नाम *" : "Guest Name *"}
                   </label>
@@ -316,13 +311,13 @@ export function RsvpSection() {
                         ? "अपना पूरा नाम लिखें"
                         : "Enter your full name"
                     }
-                    className="mt-1.5 w-full rounded-xl border border-gold-500/50 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-700/45 focus:border-maroon-800 focus:outline-none focus:ring-2 focus:ring-maroon-800/15"
+                    className="mt-1 w-full rounded-xl border border-gold-500/35 bg-maroon-900/55 px-3 py-2 text-xs sm:text-sm text-cream-50 placeholder:text-cream-200/40 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
                   />
                   {nameError ? (
                     <p
                       id="rsvp-name-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-red-700"
+                      className="mt-1 text-[11px] font-medium text-amber-300"
                     >
                       {nameError}
                     </p>
@@ -333,7 +328,7 @@ export function RsvpSection() {
                 <div>
                   <label
                     htmlFor="rsvp-phone"
-                    className="block text-xs font-semibold uppercase tracking-wider text-maroon-900"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-gold-400/90"
                   >
                     {lang === "hi" ? "मोबाइल नंबर *" : "Phone Number *"}
                   </label>
@@ -356,13 +351,13 @@ export function RsvpSection() {
                       phoneError ? "rsvp-phone-error" : undefined
                     }
                     placeholder="+91 98XXXXXXXX"
-                    className="mt-1.5 w-full rounded-xl border border-gold-500/50 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-700/45 focus:border-maroon-800 focus:outline-none focus:ring-2 focus:ring-maroon-800/15"
+                    className="mt-1 w-full rounded-xl border border-gold-500/35 bg-maroon-900/55 px-3 py-2 text-xs sm:text-sm text-cream-50 placeholder:text-cream-200/40 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
                   />
                   {phoneError ? (
                     <p
                       id="rsvp-phone-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-red-700"
+                      className="mt-1 text-[11px] font-medium text-amber-300"
                     >
                       {phoneError}
                     </p>
@@ -371,7 +366,7 @@ export function RsvpSection() {
 
                 {/* 3. Required Single-Choice Attendance Radio Group */}
                 <fieldset>
-                  <legend className="block text-xs font-semibold uppercase tracking-wider text-maroon-900">
+                  <legend className="block text-[11px] font-semibold uppercase tracking-wider text-gold-400/90">
                     {lang === "hi" ? "आपकी उपस्थिति *" : "Your Response *"}
                   </legend>
                   <div
@@ -379,7 +374,7 @@ export function RsvpSection() {
                     aria-label={
                       lang === "hi" ? "आपकी उपस्थिति" : "Your Response"
                     }
-                    className="mt-2 grid grid-cols-1 gap-2.5"
+                    className="mt-1.5 grid grid-cols-1 gap-2"
                   >
                     {choices.map((opt) => {
                       const active = choice === opt.value;
@@ -394,14 +389,14 @@ export function RsvpSection() {
                             setChoice(opt.value);
                             if (status === "error") setStatus("idle");
                           }}
-                          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-xs sm:text-sm font-medium transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
+                          className={`flex items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm font-medium transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
                             active
                               ? isPositive
-                                ? "border-maroon-900 bg-gradient-to-r from-maroon-900 to-maroon-800 text-cream-50 ring-2 ring-gold-500/60 shadow-md"
-                                : "border-maroon-900 bg-maroon-900 text-cream-50 shadow-md"
+                                ? "border-gold-400 bg-gradient-to-r from-gold-500/25 to-gold-400/15 text-white ring-1 ring-gold-400 shadow-sm"
+                                : "border-gold-400/80 bg-maroon-800/80 text-white ring-1 ring-gold-400/60 shadow-sm"
                               : isPositive
-                                ? "border-gold-500/65 bg-gradient-to-r from-[#fffdf7] to-[#fdf6e4] text-maroon-950 hover:border-gold-600 hover:bg-white shadow-xs"
-                                : "border-gold-500/45 bg-white/85 text-maroon-950 hover:bg-white"
+                                ? "border-gold-500/50 bg-maroon-900/65 text-cream-50 hover:border-gold-400 hover:bg-maroon-900/85"
+                                : "border-gold-500/30 bg-maroon-900/40 text-cream-200 hover:border-gold-500/55 hover:bg-maroon-900/70"
                           }`}
                         >
                           <span
@@ -415,14 +410,14 @@ export function RsvpSection() {
                           </span>
                           <span
                             aria-hidden="true"
-                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                               active
                                 ? "border-gold-400 bg-gold-500 text-maroon-950"
                                 : "border-gold-500/50 bg-transparent"
                             }`}
                           >
                             {active ? (
-                              <Check className="h-3 w-3 stroke-[3]" />
+                              <Check className="h-2.5 w-2.5 stroke-[3]" />
                             ) : null}
                           </span>
                         </button>
@@ -433,7 +428,7 @@ export function RsvpSection() {
 
                 {/* 4. Required Single-Choice Side Selection */}
                 <fieldset>
-                  <legend className="block text-xs font-semibold uppercase tracking-wider text-maroon-900">
+                  <legend className="block text-[11px] font-semibold uppercase tracking-wider text-gold-400/90">
                     {lang === "hi"
                       ? "आप किस पक्ष से हैं? *"
                       : "Which Side Are You From? *"}
@@ -443,7 +438,7 @@ export function RsvpSection() {
                     aria-label={
                       lang === "hi" ? "वर या वधू पक्ष" : "Family Side"
                     }
-                    className="mt-2 grid grid-cols-2 gap-2.5"
+                    className="mt-1.5 grid grid-cols-2 gap-2"
                   >
                     {sides.map((s) => {
                       const active = side === s.value;
@@ -457,10 +452,10 @@ export function RsvpSection() {
                             setSide(s.value);
                             if (status === "error") setStatus("idle");
                           }}
-                          className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center text-xs sm:text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
+                          className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-center text-xs sm:text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
                             active
-                              ? "border-maroon-900 bg-maroon-900 text-cream-50 shadow-md"
-                              : "border-gold-500/45 bg-white text-maroon-950 hover:bg-cream-100"
+                              ? "border-gold-400 bg-gold-500/25 text-white ring-1 ring-gold-400 shadow-sm"
+                              : "border-gold-500/35 bg-maroon-900/45 text-cream-100 hover:border-gold-400/60 hover:bg-maroon-900/80"
                           }`}
                         >
                           <span
@@ -481,7 +476,7 @@ export function RsvpSection() {
                 {status === "error" && errorMessage ? (
                   <div
                     role="alert"
-                    className="rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs sm:text-sm text-red-900"
+                    className="rounded-xl border border-amber-400/50 bg-maroon-900/90 px-3 py-2 text-xs text-amber-200"
                   >
                     {errorMessage}
                   </div>
@@ -496,9 +491,9 @@ export function RsvpSection() {
                       ? { scale: 0.985 }
                       : undefined
                   }
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-maroon-900 to-maroon-800 px-5 py-3.5 text-sm font-semibold text-cream-50 shadow-md transition-all hover:from-maroon-950 hover:to-maroon-900 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 px-5 py-2.5 text-xs sm:text-sm font-semibold text-maroon-950 shadow-md transition-all hover:from-gold-400 hover:to-gold-300 disabled:cursor-not-allowed disabled:opacity-45 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 cursor-pointer"
                 >
-                  <Send className="h-4 w-4 text-gold-400" aria-hidden="true" />
+                  <Send className="h-3.5 w-3.5 text-maroon-950" aria-hidden="true" />
                   <span>
                     {status === "submitting"
                       ? lang === "hi"
@@ -522,7 +517,7 @@ export function RsvpSection() {
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
             onClick={() => setIsPopupOpen(false)}
           >
             <motion.div

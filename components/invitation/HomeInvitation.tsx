@@ -40,18 +40,15 @@ export function HomeInvitation() {
             <TopWelcomeReveal />
           </div>
 
-          {/* 2. HERO */}
+          {/* 2. RSVP / RESPONSE CARD (immediately below guest welcome) */}
+          <RsvpSection />
+
+          {/* 3. HERO */}
           <section
             id="home"
-            className="relative overflow-hidden bg-transparent px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-20 text-center text-cream-50"
+            className="relative overflow-hidden bg-transparent px-8 pt-6 pb-12 sm:px-14 sm:pt-10 sm:pb-16 lg:px-20 lg:pt-12 lg:pb-20 text-center text-cream-50"
           >
           <GoldenParticles />
-
-          {/* Architectural corner frame */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-3 sm:inset-6 rounded-3xl border border-gold-500/30"
-          />
 
           {/* Side ceremonial motifs */}
           <motion.div
@@ -450,11 +447,6 @@ export function HomeInvitation() {
             </RevealSection>
           </div>
         </section>
-
-        {/* 7. RSVP */}
-        <div className="bg-cream-50 py-6">
-          <RsvpSection />
-        </div>
       </main>
 
       <footer className="border-t border-gold-500/25 bg-maroon-950 px-4 py-8 text-center text-xs text-cream-200/80">
